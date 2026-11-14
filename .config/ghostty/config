@@ -1,4 +1,5 @@
-command = /usr/bin/zsh -l
+# Resolved via PATH so the same config works on macOS (/bin/zsh) and Arch (/usr/bin/zsh).
+command = zsh -l
 keybind = global:cmd+backquote=toggle_quick_terminal
 keybind = shift+enter=text:\n
 theme = Flexoki Light
