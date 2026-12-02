@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Idempotent Tailscale boot config, run by a mise-managed user unit.
+set -euo pipefail
+
+TSCTL=/usr/local/bin/tailscale
+CONF="$HOME/.config/tailscale/boot.conf"
+KEY="$HOME/.config/tailscale/authkey"
+JQ=/usr/bin/jq
+
+[[ -r "$CONF" ]] && source "$CONF"
+
+ssh_enabled=${TS_SSH:-1}
+hostname=${TS_HOSTNAME:-}
+tags=${TS_TAGS:-}
+accept_routes=${TS_ACCEPT_ROUTES:-0}
+accept_dns=${TS_ACCEPT_DNS:-1}
+
+# Wait for tailscaled's local API socket (system service, no ordering possible
+# from a user unit).
+state=
+for _ in $(seq 1 30); do
+    if state=$("$TSCTL" status --json 2>/dev/null | "$JQ" -r '.BackendState // empty' 2>/dev/null) && [[ -n "$state" ]]; then
+        break
+    fi
+    sleep 2
+done
+[[ -n "$state" ]] || { echo "tailscale-boot: tailscaled not ready" >&2; exit 1; }
+
+prefs=(--ssh="$ssh_enabled" --accept-routes="$accept_routes" --accept-dns="$accept_dns")
+[[ -n "$hostname" ]] && prefs+=(--hostname="$hostname")
+
+if [[ "$state" == Running ]]; then
+    # Already authenticated: no secret, no OAuth, no re-register.
+    exec "$TSCTL" set "${prefs[@]}"
+fi
+
+# Fresh/re-authed node: provision with the local auth key file.
+if [[ ! -s "$KEY" ]]; then
+    echo "tailscale-boot: no key at $KEY; run 'tailscale-set-authkey' in a terminal" >&2
+    exit 1
+fi
+[[ -n "$tags" ]] && prefs+=(--advertise-tags="$tags")
+exec "$TSCTL" up --auth-key="file:$KEY" "${prefs[@]}"

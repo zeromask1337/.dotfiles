@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Secret input: type the auth key at the hidden prompt; it is never echoed,
+# passed as an argument, or written to chat. Run in a real terminal.
+set -euo pipefail
+
+keyfile="$HOME/.config/tailscale/authkey"
+
+read -rsp 'Tailscale auth key (hidden): ' key
+echo
+[[ "$key" == tskey-* ]] || { echo "expected a tskey-... auth key" >&2; exit 1; }
+
+umask 077
+printf '%s\n' "$key" > "$keyfile"
+chmod 600 "$keyfile"
+unset key
+
+systemctl --user restart tailscale-boot.service 2>/dev/null || true
+echo "Stored in $keyfile (0600)."

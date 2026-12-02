@@ -59,6 +59,7 @@ auto = true
 "~/.config/opencode/usage-limits.jsonc" = {}
 "~/.config/scripts" = {}
 "~/.config/starship.toml" = {}
+"~/.config/tailscale" = {}
 "~/.config/timewarrior" = {}
 "~/.config/tmux" = {}
 
@@ -207,4 +208,14 @@ remain_after_exit = true
 exec_start = "/bin/true"
 exec_stop = "~/.dotfiles/.config/scripts/dotfiles-push"
 timeout_stop_sec = "30"
+wanted_by = ["default.target"]
+
+# Apply Tailscale prefs at boot; auth key is read from ~/.config/tailscale/authkey
+# only when the node needs login. `tailscale set --operator` lets this run unprivileged.
+[bootstrap.linux.systemd.units.tailscale-boot]
+description = "Apply Tailscale boot config"
+type = "oneshot"
+remain_after_exit = true
+exec_start = "~/.config/scripts/tailscale-boot"
+timeout_start_sec = "120"
 wanted_by = ["default.target"]

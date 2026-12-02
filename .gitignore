@@ -21,6 +21,7 @@ tests/docker/.tmp/
 
 .config/opencode/libraries/
 .config/opencode/service.json
+.config/tailscale/authkey
 .config/uv/uv-receipt.json
 
 *.local
