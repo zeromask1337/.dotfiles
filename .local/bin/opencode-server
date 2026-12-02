@@ -3,10 +3,6 @@
 # Pass-through so clients like T3 Code can spawn `serve` with their own args.
 set -eu
 
-# Launchd/systemd/T3 spawn with a minimal PATH; add the user bins and mise shims.
-PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:/opt/homebrew/bin:/home/linuxbrew/.linuxbrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin${PATH:+:$PATH}"
-export PATH
-
 if [ "$#" -eq 0 ]; then
   set -- serve --hostname "${OPENCODE_SERVER_HOST:-127.0.0.1}" --port "${OPENCODE_SERVER_PORT:-4096}"
 fi

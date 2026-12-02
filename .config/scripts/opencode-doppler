@@ -1,0 +1,9 @@
+#!/bin/sh
+# Run OpenCode with Doppler-injected env (for T3 Code's OpenCode binaryPath).
+# Works on Linux and macOS regardless of launch PATH or working directory.
+set -eu
+
+PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:/opt/homebrew/bin:/home/linuxbrew/.linuxbrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin${PATH:+:$PATH}"
+export PATH
+
+exec doppler run --project dotfiles --config dev_personal -- opencode "$@"
