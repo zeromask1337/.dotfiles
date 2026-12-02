@@ -1,0 +1,13 @@
+#!/bin/sh
+# Launch OpenCode with credentials injected from Doppler.
+# Pass-through so clients like T3 Code can spawn `serve` with their own args.
+set -eu
+
+if [ "$#" -eq 0 ]; then
+  set -- serve --hostname "${OPENCODE_SERVER_HOST:-127.0.0.1}" --port "${OPENCODE_SERVER_PORT:-4096}"
+fi
+
+exec doppler run \
+  --project dotfiles \
+  --config dev_personal \
+  -- opencode "$@"
