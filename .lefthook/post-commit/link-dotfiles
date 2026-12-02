@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Materialize home-directory dotfiles as symlinks right after a commit, so a
+# newly tracked file (e.g. .local/bin/opencode-server) is never left unlinked.
+#
+# Mirrors the `[dotfiles]` "~" entry in .config/mise/config.toml (symlink-each,
+# manifest = "git"). `mise dotfiles apply` would do the same but takes ~1min
+# here, and it also prunes unrelated stale links, so this stays deliberately
+# minimal and non-destructive: it only creates links that are missing.
+
+set -euo pipefail
+
+root="$(cd "$(dirname "$0")/../.." && pwd)"
+home="${HOME:?}"
+
+# Keep in sync with ~/.dotfiles/.config/mise/config.toml [dotfiles] exclude.
+is_excluded() {
+  case "$1" in
+    .config/*|README.md|LICENSE*|COPYING|lefthook.yml|.lefthook/*|.gitignore) return 0 ;;
+  esac
+  return 1
+}
+
+git -C "$root" ls-files -z | while IFS= read -r -d '' rel; do
+  is_excluded "$rel" && continue
+
+  target="$home/$rel"
+  # Already a link (managed or user-made) or a real file: leave it alone.
+  if [ -L "$target" ] || [ -e "$target" ]; then continue; fi
+
+  mkdir -p "$(dirname "$target")"
+  ln -s "$root/$rel" "$target"
+  echo "post-commit: linked ~/$rel -> $root/$rel"
+done
