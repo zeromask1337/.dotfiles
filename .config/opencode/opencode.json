@@ -6,11 +6,7 @@
     "firecrawl": {
       "type": "local",
       "command": [
-        "mise",
-        "x",
-        "cargo:firecrawl-local",
-        "--",
-        "firecrawl-local",
+        "/Users/flippy/.cargo/bin/firecrawl-local",
         "mcp"
       ],
       "environment": {
