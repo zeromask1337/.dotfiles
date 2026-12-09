@@ -22,6 +22,7 @@ tests/docker/.tmp/
 
 .config/opencode/libraries/
 .config/opencode/service.json
+.config/protected-skills/
 .config/tailscale/authkey
 .config/uv/uv-receipt.json
 
