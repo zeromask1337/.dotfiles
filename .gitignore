@@ -10,6 +10,7 @@
 .config/lazygit/*
 .config/homebrew
 .config/portless-*
+.config/himalaya
 !.config/lazygit/config.yml
 
 mole
