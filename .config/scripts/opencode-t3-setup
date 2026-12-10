@@ -1,0 +1,18 @@
+#!/bin/sh
+# Run OpenCode with Infisical-injected env (for T3 Code's OpenCode binaryPath).
+# Works on Linux and macOS regardless of launch PATH or working directory.
+#
+# Each Infisical project is linked once via `infisical init` in its own dir
+# under ~/.infisical/projects/<name>. `infisical run` takes one project, so
+# the Services run is nested inside the Agents run; the inner process inherits
+# the outer secrets.
+set -eu
+
+PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:/opt/homebrew/bin:/home/linuxbrew/.linuxbrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin${PATH:+:$PATH}"
+export PATH
+
+PROJECTS="$HOME/.infisical/projects"
+
+exec infisical secrets-manager run --log-level warn --project-config-dir "$PROJECTS/agents" --env dev -- \
+  infisical secrets-manager run --log-level warn --project-config-dir "$PROJECTS/services" --env dev -- \
+  opencode "$@"
