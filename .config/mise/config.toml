@@ -8,9 +8,9 @@ package_manager = "npm"
 node = { version = "latest", auto_update = true }
 pnpm = "latest"
 rust = { version = "stable", auto_update = "24h" }
-ruby = "3"
 usage = { version = "latest", auto_update = true }
 "cargo:xavier-cli" = "latest"
+"npm:agent-browser" = "latest"
 doppler = "latest"
 
 [settings.github]
@@ -102,6 +102,7 @@ auto = true
 "brew:ripgrep" = "latest"
 "brew:sshpass" = "latest"
 "brew:starship" = "latest"
+"brew:tailscale" = "latest"
 "brew:summarize" = "latest"
 "brew:timewarrior" = "latest"
 "brew:tmux" = "latest"
@@ -117,6 +118,17 @@ auto = true
 # GUI apps; adopt existing manual installs when identical
 "brew-cask:nikitabobko/tap/aerospace" = { version = "latest", os = ["macos"], adopt = true }
 "brew-cask:ghostty" = { version = "latest", os = ["macos"], adopt = true }
+"brew-cask:abue-ammar/tinycast/tinycast" = { version = "latest", os = ["macos"], adopt = true }
+"brew-cask:hex" = { version = "latest", os = ["macos"], adopt = true }
+"brew-cask:orbstack" = { version = "latest", os = ["macos"], adopt = true }
+"brew-cask:obsidian" = { version = "latest", os = ["macos"], adopt = true }
+"brew-cask:figma" = { version = "latest", os = ["macos"], adopt = true }
+"brew-cask:cleanshot" = { version = "latest", os = ["macos"], adopt = true }
+"brew-cask:telegram" = { version = "latest", os = ["macos"], adopt = true }
+"brew-cask:linearmouse" = { version = "latest", os = ["macos"], adopt = true }
+"brew-cask:transmission" = { version = "latest", os = ["macos"], adopt = true }
+"brew-cask:ardia" = { version = "latest", os = ["macos"], adopt = true }
+"brew-cask:jukebox" = { version = "latest", os = ["macos"], adopt = true }
 
 # Tap formulae still need Homebrew: they publish no api/formula metadata and
 # several use Homebrew DSL that mise's evaluator does not implement (memo uses
