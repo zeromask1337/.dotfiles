@@ -12,6 +12,7 @@ usage = { version = "latest", auto_update = true }
 "cargo:xavier-cli" = "latest"
 "npm:agent-browser" = "latest"
 doppler = "latest"
+infisical = "latest"
 
 [settings.github]
 credential_command = 'gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
