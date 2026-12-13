@@ -11,7 +11,6 @@ rust = "stable"
 usage = "latest"
 "cargo:xavier-cli" = "latest"
 "npm:agent-browser" = "latest"
-doppler = "latest"
 infisical = "latest"
 lefthook = { version = "latest", os = ["linux"] }
 

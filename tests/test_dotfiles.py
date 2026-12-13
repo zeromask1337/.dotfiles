@@ -1,5 +1,6 @@
 """Offline smoke tests against the installed mise and Git, with synthetic user data."""
 import json
+import os
 from pathlib import Path
 import platform
 import shutil
@@ -187,26 +188,26 @@ fi""")
         self.bootstrap()
         launcher = self.home / ".local/bin/opencode-t3-setup"
         self.assertTrue(launcher.samefile(self.cfg / "scripts/opencode-t3-setup"))
-        # Record the launch arguments without running a provider or OpenCode.
-        for name in ("doppler", "infisical"):
-            self.stub(name, 'printf "%s\\n" "$@"')
-            (self.home / ".local/bin" / name).symlink_to(self.bin / name)
+        # Inspect the nested command without fetching secrets or running a server.
+        self.stub("infisical", 'printf "%s\\n" "$@"')
+        (self.home / ".local/bin/infisical").symlink_to(self.bin / "infisical")
         args = ["serve", "--hostname=127.0.0.1", "--port=4567"]
-        self.env["OPENCODE_PASSWORD"] = "fixture"
-        launch = self.cmd(launcher, *args).splitlines()
-        self.assertEqual(launch[:5], ["run", "--project", "dotfiles", "--config", "dev_personal"])
-        self.assertIn("--preserve-env=OPENCODE_PASSWORD", launch)
-        self.assertEqual(launch[-3:], args)
         projects = self.home / ".infisical/projects"
-        for project in ("agents", "services"):
+        for project, filename in (("agents", ".infisical.yaml"), ("services", ".infisical.json")):
+            error = self.cmd(launcher, *args, fail=True)
+            self.assertIn(f"Missing Infisical project '{project}'", error)
             (projects / project).mkdir(parents=True)
-            (projects / project / ".infisical.yaml").touch()
+            (projects / project / filename).touch()
+
+        def run_args(project):
+            return ["secrets-manager", "run", "--log-level", "warn", "--project-config-dir",
+                    str(projects / project), "--env", "dev", "--"]
+
         launch = self.cmd(launcher, *args).splitlines()
-        self.assertIn(str(projects / "agents"), launch)
-        self.assertIn(str(projects / "services"), launch)
-        self.assertEqual(launch[-3:], args)
-        self.env["OPENCODE_SECRETS"] = "invalid"
-        self.assertIn("Invalid OPENCODE_SECRETS", self.cmd(launcher, "serve", fail=True))
+        binary = "/usr/bin/opencode" if LINUX and os.access("/usr/bin/opencode", os.X_OK) else "opencode"
+        self.assertEqual(launch, [*run_args("agents"), "infisical", *run_args("services"), binary, *args])
+        self.stub("infisical", 'echo "login required" >&2; exit 1')
+        self.assertEqual(self.cmd(launcher, *args, fail=True).strip(), "login required")
 
     def test_editor_shallow_restore(self):
         plugin = self.home / ".local/share/nvim/lazy/example"

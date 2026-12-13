@@ -4,14 +4,7 @@ set -eu
 PATH="$HOME/.local/bin:$HOME/.cargo/bin:$HOME/.local/share/mise/shims:$HOME/.bun/bin:$HOME/.config/scripts:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 if [ "$(uname -s)" = Darwin ]; then PATH="$PATH:/opt/homebrew/bin"; fi
 export PATH
-projects="$HOME/.infisical/projects"
-provider=${OPENCODE_SECRETS:-auto}
-if [ "$provider" = auto ]; then
-  provider=doppler
-  if [ -f "$projects/agents/.infisical.yaml" ] || [ -f "$projects/agents/.infisical.json" ]; then
-    provider=infisical
-  fi
-fi
+
 # Use Arch's native binary even on hosts with an older desktop wrapper.
 binary=opencode
 if [ "$(uname -s)" = Linux ] && [ -x /usr/bin/opencode ]; then binary=/usr/bin/opencode; fi
@@ -19,18 +12,17 @@ if [ "$(uname -s)" = Linux ] && [ -x /usr/bin/opencode ]; then binary=/usr/bin/o
 if [ "$#" -eq 1 ] && { [ "$1" = --version ] || [ "$1" = -v ]; }; then
   exec "$binary" "$@"
 fi
-case "$provider" in
-  infisical)
-    exec infisical secrets-manager run --log-level warn --project-config-dir "$projects/agents" --env dev -- \
-      infisical secrets-manager run --log-level warn --project-config-dir "$projects/services" --env dev -- \
-      "$binary" "$@"
-    ;;
-  doppler)
-    # T3 generates its own password for each local server.
-    set -- -- "$binary" "$@"
-    if [ -n "${OPENCODE_PASSWORD:-}" ]; then set -- --preserve-env=OPENCODE_PASSWORD "$@"; fi
-    exec doppler run --project dotfiles --config dev_personal "$@"
-    ;;
-  none) exec "$binary" "$@" ;;
-  *) echo "Invalid OPENCODE_SECRETS setting" >&2; exit 2 ;;
-esac
+
+projects="$HOME/.infisical/projects"
+for project in agents services; do
+  dir="$projects/$project"
+  if [ ! -r "$dir/.infisical.yaml" ] && [ ! -r "$dir/.infisical.json" ]; then
+    echo "Missing Infisical project '$project'. Run infisical init in $dir." >&2
+    exit 1
+  fi
+done
+
+# Each run loads one project. Services inherits the Agents environment.
+exec infisical secrets-manager run --log-level warn --project-config-dir "$projects/agents" --env dev -- \
+  infisical secrets-manager run --log-level warn --project-config-dir "$projects/services" --env dev -- \
+  "$binary" "$@"
