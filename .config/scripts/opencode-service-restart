@@ -1,40 +1,10 @@
 #!/bin/sh
-# Restart the OpenCode background server with Doppler-injected env.
-#
-# Triggered at boot/login by:
-#   macOS  - @reboot entry in .config/cron/crontab
-#   Linux  - systemd user unit (opencode-service-restart.service)
-#
-# `doppler run` needs the project/config scope stored under ~/.dotfiles, so we
-# cd there first. The boot network may not be up yet, hence the retries.
-#
-# Manual run (also restarts the server serving the current session):
-#   ~/.dotfiles/.config/scripts/opencode-service-restart
-
+# One-shot login job for launchd and systemd. The network may still be starting.
 set -eu
-
-# cron, launchd and systemd can all start with a minimal PATH.
-PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:/opt/homebrew/bin:/home/linuxbrew/.linuxbrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
-export PATH
-
 cd "$HOME/.dotfiles"
-
-state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/cron"
-log="$state_dir/opencode-service-restart.log"
-mkdir -p "$state_dir"
-
-log_line() { printf '%s %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" >>"$log"; }
-
-attempt=1
-while [ "$attempt" -le 5 ]; do
-  if doppler run -- opencode service restart >>"$log" 2>&1; then
-    log_line "restart ok (attempt $attempt)"
-    exit 0
-  fi
-  log_line "attempt $attempt failed; retrying in 30s"
-  attempt=$((attempt + 1))
-  sleep 30
+for attempt in 1 2 3 4 5; do
+  if "$HOME/.config/scripts/opencode-t3-setup" service restart; then exit 0; fi
+  echo "OpenCode restart attempt $attempt failed" >&2
+  if [ "$attempt" -lt 5 ]; then sleep 30; fi
 done
-
-log_line "giving up after 5 attempts"
 exit 1

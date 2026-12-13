@@ -1,18 +1,36 @@
 #!/bin/sh
-# Run OpenCode with Infisical-injected env (for T3 Code's OpenCode binaryPath).
-# Works on Linux and macOS regardless of launch PATH or working directory.
-#
-# Each Infisical project is linked once via `infisical init` in its own dir
-# under ~/.infisical/projects/<name>. `infisical run` takes one project, so
-# the Services run is nested inside the Agents run; the inner process inherits
-# the outer secrets.
+# Shared by the terminal, T3, Neovim and the login service.
 set -eu
-
-PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:/opt/homebrew/bin:/home/linuxbrew/.linuxbrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin${PATH:+:$PATH}"
+PATH="$HOME/.local/bin:$HOME/.cargo/bin:$HOME/.local/share/mise/shims:$HOME/.bun/bin:$HOME/.config/scripts:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+if [ "$(uname -s)" = Darwin ]; then PATH="$PATH:/opt/homebrew/bin"; fi
 export PATH
-
-PROJECTS="$HOME/.infisical/projects"
-
-exec infisical secrets-manager run --log-level warn --project-config-dir "$PROJECTS/agents" --env dev -- \
-  infisical secrets-manager run --log-level warn --project-config-dir "$PROJECTS/services" --env dev -- \
-  opencode "$@"
+projects="$HOME/.infisical/projects"
+provider=${OPENCODE_SECRETS:-auto}
+if [ "$provider" = auto ]; then
+  provider=doppler
+  if [ -f "$projects/agents/.infisical.yaml" ] || [ -f "$projects/agents/.infisical.json" ]; then
+    provider=infisical
+  fi
+fi
+# Use Arch's native binary even on hosts with an older desktop wrapper.
+binary=opencode
+if [ "$(uname -s)" = Linux ] && [ -x /usr/bin/opencode ]; then binary=/usr/bin/opencode; fi
+# T3 probes the binary before starting its server. Keep that probe offline.
+if [ "$#" -eq 1 ] && { [ "$1" = --version ] || [ "$1" = -v ]; }; then
+  exec "$binary" "$@"
+fi
+case "$provider" in
+  infisical)
+    exec infisical secrets-manager run --log-level warn --project-config-dir "$projects/agents" --env dev -- \
+      infisical secrets-manager run --log-level warn --project-config-dir "$projects/services" --env dev -- \
+      "$binary" "$@"
+    ;;
+  doppler)
+    # T3 generates its own password for each local server.
+    set -- -- "$binary" "$@"
+    if [ -n "${OPENCODE_PASSWORD:-}" ]; then set -- --preserve-env=OPENCODE_PASSWORD "$@"; fi
+    exec doppler run --project dotfiles --config dev_personal "$@"
+    ;;
+  none) exec "$binary" "$@" ;;
+  *) echo "Invalid OPENCODE_SECRETS setting" >&2; exit 2 ;;
+esac
