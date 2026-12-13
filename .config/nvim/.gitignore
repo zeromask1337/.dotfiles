@@ -4,7 +4,6 @@ test.sh
 nvim
 
 spell/
-lazy-lock.json
 
 .DS_Store
 **/.DS_Store
