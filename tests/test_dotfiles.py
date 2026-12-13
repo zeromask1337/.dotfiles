@@ -129,12 +129,23 @@ class Dotfiles(unittest.TestCase):
     def test_legacy_app_links(self):
         self.cmd("git", "clone", "-q", self.source, self.repo)
         self.cfg.mkdir()
+        local_bin = self.home / ".local/bin"
+        local_bin.mkdir(parents=True)
+        old = local_bin / "opencode-retired"
+        old.symlink_to(self.repo / ".config/scripts/opencode-retired")
+        custom = local_bin / "opencode-custom"
+        custom.symlink_to(self.home / "other/opencode-custom")
+        current = local_bin / "opencode-current"
+        current.symlink_to(self.repo / ".config/scripts/opencode-t3-setup")
         for name in ("mise", "lazygit", "timewarrior", "tailscale", "aerospace", "linearmouse"):
             (self.cfg / name).symlink_to(self.repo / ".config" / name)
         (self.cfg / "tailscale/authkey").write_text("private fixture")
         if LINUX:
             shutil.copytree(self.repo / ".config/xkb", self.cfg / "xkb")
         self.cmd("python3", "scripts/migrate.py", cwd=self.repo)
+        self.assertFalse(old.is_symlink())
+        self.assertTrue(custom.is_symlink())
+        self.assertTrue(current.is_file())
         self.assertEqual((self.cfg / "tailscale/authkey").read_text(), "private fixture")
         self.assertFalse((self.cfg / "linearmouse").is_symlink())
         self.check_links()

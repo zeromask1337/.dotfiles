@@ -96,8 +96,12 @@ for rel in links:
             save(rel)
             path.symlink_to(repo / rel)
 
-for name in (".Brewfile", ".tmux.conf.local", ".local/bin/opencode-doppler",
-             ".config/cron", ".config/aerospace", ".config/kanata"):
+# Retire broken OpenCode links only when they point into this checkout's scripts.
+for path in (home / ".local/bin").glob("opencode-*"):
+    if path.is_symlink() and not path.exists() and path.resolve().parent == repo / ".config/scripts":
+        save(path.relative_to(home))
+
+for name in (".Brewfile", ".tmux.conf.local", ".config/cron", ".config/aerospace", ".config/kanata"):
     rel = Path(name)
     path = home / rel
     if rel not in links and path.is_symlink() and repo.resolve() in path.resolve().parents:
