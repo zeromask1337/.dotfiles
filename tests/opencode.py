@@ -34,7 +34,8 @@ def check(launcher):
                     raise TimeoutError("OpenCode did not announce its URL within 30 seconds")
                 chunk = os.read(server.stdout.fileno(), 4096)
                 if not chunk:
-                    raise RuntimeError("OpenCode exited before announcing its URL. Check the secrets provider.")
+                    raise RuntimeError("OpenCode exited before announcing its URL. Check infisical login status "
+                                       "and the Agents and Services project links.")
                 output += chunk
             auth = b64encode(f"opencode:{env['OPENCODE_PASSWORD']}".encode()).decode()
             client = HTTPConnection("127.0.0.1", port, timeout=5)

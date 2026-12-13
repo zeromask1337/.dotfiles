@@ -11,7 +11,11 @@ if ! mise dotfiles status --missing >/dev/null; then
 fi
 # An empty [dotfiles] table also passes --missing.
 [[ "$HOME/.zshrc" -ef .zshrc && "$HOME/.config/scripts" -ef .config/scripts ]] || problem "Missing core dotfiles"
-tools=(git mise zsh tmux nvim gh fzf fd bat jq starship opencode lefthook)
+tools=(git mise zsh tmux nvim gh fzf fd bat jq starship opencode infisical lefthook)
+for project in agents services; do
+  dir="$HOME/.infisical/projects/$project"
+  [[ -r "$dir/.infisical.yaml" || -r "$dir/.infisical.json" ]] || problem "Missing Infisical project link in $dir"
+done
 case $(uname -s) in
   Darwin)
     tools+=(brew pbcopy)

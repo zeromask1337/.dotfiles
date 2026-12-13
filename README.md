@@ -36,7 +36,7 @@ if [ -f "$backup/config/tailscale/ssh_known_hosts" ] && [ ! -e "$HOME/.config/ta
 fi
 ```
 
-Run `mise bootstrap` once after reviewing the plan. Open a new login shell and check `mise run --skip-tools doctor`. Keep any old Linuxbrew directory until the new binaries are verified. No task deletes it.
+Run `mise bootstrap` once after reviewing the plan. Open a new login shell, [connect OpenCode to Infisical](#connect-opencode-to-infisical) if needed and check `mise run --skip-tools doctor`. Keep any old Linuxbrew directory until the new binaries are verified. No task deletes it.
 
 ## Fresh install
 
@@ -47,7 +47,7 @@ mise bootstrap --from https://github.com/zeromask1337/.dotfiles.git \
   --from-dir ~/.dotfiles --config-dir .config/mise
 ```
 
-Mise needs an empty or absent `~/.config/mise` for the first link. Preserve existing config files before replacing them. On a stock Omarchy install, compare the existing Hyprland input and binding overrides with the repository versions. Keep the rest of the distribution's Hyprland directory in place.
+Mise needs an empty or absent `~/.config/mise` for the first link. Preserve existing config files before replacing them. After bootstrap, [connect OpenCode to Infisical](#connect-opencode-to-infisical). On a stock Omarchy install, compare the existing Hyprland input and binding overrides with the repository versions. Keep the rest of the distribution's Hyprland directory in place.
 
 On Omarchy, [keyd](.config/keyd/default.conf) turns a Caps Lock tap into F13 and a 500 ms hold into Caps Lock. XKB maps F13 to the next layout. The user files are linked automatically. To set up the system file on a fresh machine, review it first. Merge with any existing keyd rules.
 
@@ -65,7 +65,7 @@ The Tailscale login unit assumes a working system daemon and a user authorized t
 
 | Command | What it does |
 |---|---|
-| `mise run --skip-tools doctor` | Check links, command-line packages, shell dependencies and legacy jobs. |
+| `mise run --skip-tools doctor` | Check dotfile and Infisical project links, command-line packages, shell dependencies and legacy jobs. |
 | `mise run sync` | Fetch the current upstream, fast-forward a clean checkout and apply links. Stops on divergence. |
 | `mise bootstrap --only packages --dry-run` | Preview the native package plan. |
 | `mise bootstrap` | Install missing packages and tools, apply links and configure login jobs and Git hooks. |
@@ -73,7 +73,7 @@ The Tailscale login unit assumes a working system daemon and a user authorized t
 | `mise run aur` | Optionally install git-secrets, lazysql, pass-import and Kanata through yay or paru with interactive review. |
 | `mise run editor` | Restore the Neovim lockfile, then install missing Mason tools and Tree-sitter parsers. |
 | `mise run --skip-tools test` | Exercise bootstrap, package selection, migration, cron cleanup and Git sync in isolated homes. |
-| `mise run --skip-tools test-opencode` | Start a temporary loopback server with the real secrets provider, verify T3 authentication and check model availability. Sends no prompt. |
+| `mise run --skip-tools test-opencode` | Start a temporary loopback server with Infisical, verify T3 authentication and check model availability. Sends no prompt. |
 
 Use `git push` to publish commits. Shell exit, logout and cron never publish changes. Lefthook infers a commit scope for changes under a single app. Use an explicit scope for multi-app commits.
 
@@ -82,11 +82,23 @@ On Arch, use the full system updater instead of `mise bootstrap --update` or `mi
 ## Local preferences and agents
 
 - Keep personal shell overrides in `~/.config/zsh/local.zsh` and Git identity overrides in `~/.gitconfig_user`.
-- The shell aliases, T3, Neovim and the login service share [one OpenCode launcher](.config/scripts/opencode-t3-setup). It uses the linked Infisical projects under `~/.infisical/projects/{agents,services}` or Doppler's `dotfiles/dev_personal` configuration. Set `OPENCODE_SECRETS` to `infisical`, `doppler` or `none` to choose explicitly.
+- The shell aliases, T3, Neovim and the login service share [one OpenCode launcher](.config/scripts/opencode-t3-setup). It loads the `dev` environment from both Infisical projects, Agents followed by Services. If either project is missing or fails to load, startup stops. The version probe works offline.
 - In T3, set the OpenCode binary path to `~/.local/bin/opencode-t3-setup`. The existing `~/.config/scripts/opencode-t3-setup` path works too. For Neovim, run `mise run editor` to pick up OpenCode v2 support on an older install.
 - Install the optional `firecrawl-local` and `cua-driver` commands on hosts that use those MCP servers. Host-specific settings and secrets stay outside Git.
 - Ordinary `agent-browser` sessions use an isolated profile. `agent-browser-profile` opts into your signed-in profile per invocation and accepts standard agent-browser arguments. It replaces the old profile-copy helper.
 - Keep vendored OpenCode skills in [the skills directory](.config/opencode/skill). Refresh individual skills separately from package upgrades and review the diff before committing. Private skills belong in `~/.config/protected-skills`.
+
+### Connect OpenCode to Infisical
+
+Sign in on each machine and link the matching project in each directory. Keep the login and project links outside Git.
+
+```sh
+infisical login
+mkdir -p ~/.infisical/projects/agents ~/.infisical/projects/services
+(cd ~/.infisical/projects/agents && infisical init)
+(cd ~/.infisical/projects/services && infisical init)
+mise run --skip-tools test-opencode
+```
 
 ## Just Neovim
 
