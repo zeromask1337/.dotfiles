@@ -1,6 +1,3 @@
-[include]
-    path = ~/.gitconfig_user
-
 [init]
 	defaultBranch = master
 
@@ -52,3 +49,7 @@
 [user]
 	email = vysmol@gmail.com
 	name = D3monizer
+
+# Local identity and any per-machine overrides take precedence.
+[include]
+	path = ~/.gitconfig_user
