@@ -195,6 +195,17 @@ fi""")
         out = self.cmd(".config/scripts/tailscale-boot", cwd=self.source)
         self.assertEqual(out.strip(), "set --ssh=1 --accept-routes=0 --accept-dns=1")
 
+    def test_opencode_version_before_login(self):
+        self.bootstrap()
+        # T3 probes the binary even on a new host with no project links or login.
+        self.stub("infisical", 'echo "unexpected secret lookup" >&2; exit 1')
+        self.stub("opencode", 'test "$1" = --version && echo "opencode v2.5.1"')
+        for tool in ("infisical", "opencode"):
+            (self.home / ".local/bin" / tool).symlink_to(self.bin / tool)
+        version = self.cmd(self.home / ".local/bin/opencode-t3-setup", "--version")
+        # Arch prefers the installed /usr/bin/opencode over the desktop wrapper.
+        self.assertRegex(version.strip(), r"^(?:opencode )?v?\d+\.\d+\.\d+(?:[-+][\w.+-]+)?$")
+
     def test_opencode_launcher(self):
         self.bootstrap()
         launcher = self.home / ".local/bin/opencode-t3-setup"

@@ -100,6 +100,12 @@ mkdir -p ~/.infisical/projects/agents ~/.infisical/projects/services
 mise run --skip-tools test-opencode
 ```
 
+### Keep T3 Connect available on Omarchy
+
+On the remote PC, `t3 status --json` shows whether T3 Connect is configured and the background service is installed. With Connect already enabled, run `t3 service install` once to keep the tunnel available when the desktop app closes. This preserves the existing access settings.
+
+If T3 shows an offline tunnel alongside an OpenCode warning, check `systemctl --user status t3code.service` on the PC first. Once the tunnel reconnects, refresh the provider. Run `~/.local/bin/opencode-t3-setup --version` to check the version probe independently of Infisical.
+
 ## Just Neovim
 
 ```sh
