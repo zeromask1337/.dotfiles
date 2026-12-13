@@ -61,6 +61,29 @@ sudo systemctl enable --now keyd
 
 The Tailscale login unit assumes a working system daemon and a user authorized to change its preferences. Authentication state stays local. Use `tailscale-set-authkey` only if a new node needs a key.
 
+## Mac shortcuts and gaming on Omarchy
+
+Leave the NuPhy in Mac mode. Command sends Super and Option sends Alt. The [shortcut mappings](.config/hypr/bindings.lua) use the US key positions with both English and Russian active. Tap Caps Lock to switch languages. Physical Ctrl+C still interrupts a terminal command.
+
+| Shortcut | Action |
+|---|---|
+| Cmd+Tab / Cmd+Shift+Tab | Cycle apps across Spaces in recent-use order. Hold Cmd and tap Tab to continue. |
+| Option+1…9 / Option+0 | On the desktop, go to Space 1…9 or 10. Add Shift to move the window and follow it. |
+| Option+Tab / Ctrl+← or → | Return to the previous Space or cycle through existing Spaces. |
+| Cmd+1…9 / Cmd+Shift+[ or ] | In desktop apps, select a tab by number or go to the previous or next tab. |
+| Cmd+T / Cmd+W / Cmd+Shift+T | Open, close or reopen a tab in apps that support it. Ghostty uses Ctrl+Shift+T and Ctrl+Shift+W for new and close. |
+| Cmd+← or → / Option+← or → | Move by line or word. Add Shift to select. Cmd+↑ or ↓ goes to the document edges. |
+| Cmd+M / Ctrl+Cmd+F / Cmd+Q | Minimize to the dock, toggle fullscreen or ask the focused window to close. |
+| Cmd+Space / Cmd+K | Open Omacast or search all active bindings. |
+
+The [game bindings](.config/hypr/game-mode.lua) follow the focused game, including windowed and borderless games. **Alt+1…0 goes to the game. Cmd+1…0 switches Spaces during play.** Option+Tab still returns to the previous Space. Switching away restores desktop shortcuts. Insert toggles game mode for the current window if detection misses it or you want the desktop shortcuts back. Steam games with a `steam_app_*` window class and Gamescope open on Space 3.
+
+If a game goes black, press Option+Tab to leave and Option+3 to return. **For a frozen Steam game, press Cmd+Option+Esc twice within four seconds.** The [recovery script](.config/scripts/steam-game-stop) checks for exactly one running Steam game scope on both presses. It force quits that launch even if its window has disappeared. Unsaved game progress is lost. Steam stays open.
+
+For Deadlock, use Borderless Window at desktop resolution with minimize on focus loss disabled. Hyprland handles fullscreen and keeps sending frame callbacks while the game is hidden. These video preferences live in the local Steam profile. On a single-monitor KVM, [Spaces](.config/hypr/spaces.lua) skips Omarchy's workspace renumbering during Hyprland's temporary `FALLBACK` display and restores focus when the same output reconnects. Omarchy 4.6 uses `o.workspaces.reconcile` for this. Recheck that hook after a change to Omarchy's monitor handling.
+
+Some Omarchy shortcuts moved to make room for editing. Cmd+Option+T opens Activity and Cmd+Option+N opens the editor. Cmd+Shift+P and Cmd+Shift+W now go to the app instead of opening Google Photos and Omawrite. Cmd+I is italic and Cmd+comma requests preferences. Use Ctrl+Cmd+comma for notification controls. F9 handles push-to-talk so right Option remains available. Ctrl+Cmd+X toggles dictation and Ctrl+Shift+Cmd+X opens Agents when dictation is installed.
+
 ## Day to day
 
 | Command | What it does |

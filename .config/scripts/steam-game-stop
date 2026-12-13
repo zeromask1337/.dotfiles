@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Works even if the Proton window never appeared or has lost focus.
+set -euo pipefail
+
+notice() {
+  notify-send -a 'Steam game recovery' -t 4000 "$@" || true
+}
+
+# Serialize presses and tie confirmation to a single launch, not just an AppID.
+state="${XDG_RUNTIME_DIR:?}/steam-game-stop"
+exec 9>"$state.lock"
+flock -w 1 9 || exit 0
+
+units=$(systemctl --user list-units --type=scope --state=running --plain --no-legend --no-pager 'app-steam-app*.scope') || {
+  notice "Couldn't check running Steam games"
+  exit 1
+}
+games=()
+while read -r unit _; do
+  if [[ $unit =~ ^app-steam-app[0-9]+-[0-9]+\.scope$ ]]; then
+    games+=("$unit")
+  fi
+done <<< "$units"
+
+if (( ${#games[@]} != 1 )); then
+  rm -f -- "$state"
+  if (( ${#games[@]} == 0 )); then
+    notice 'No running Steam game found'
+  else
+    notice 'Multiple Steam games running' 'Use Steam to choose which one to stop.'
+  fi
+  exit 0
+fi
+
+game=${games[0]}
+id=${game#app-steam-app}
+id=${id%%-*}
+read -r uptime _ < /proc/uptime
+now=${uptime/./}  # /proc/uptime reports hundredths of a second
+if [[ -f $state ]] && read -r previous when < "$state" &&
+    [[ $previous == "$game" && $when =~ ^[0-9]+$ ]] && (( now >= when && now - when < 400 )); then
+  rm -f -- "$state"
+  if ! systemctl --user kill --signal=KILL "$game"; then
+    notice "Couldn't stop Steam game $id"
+    exit 1
+  fi
+else
+  printf '%s %s\n' "$game" "$now" > "$state"
+  notice "Force quit Steam game $id?" 'Press Command+Option+Esc again within 4 seconds. Unsaved progress will be lost.'
+fi

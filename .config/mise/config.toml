@@ -54,6 +54,7 @@ credential_command = 'gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
 "~/.config/hypr/bindings.lua" = { variants = [{ os = "linux" }] }
 "~/.config/hypr/game-mode.lua" = { variants = [{ os = "linux" }] }
 "~/.config/hypr/input.lua" = { variants = [{ os = "linux" }] }
+"~/.config/hypr/spaces.lua" = { variants = [{ os = "linux" }] }
 "~/.config/tailscale/boot.conf" = { variants = [{ os = "linux" }] }
 "~/.config/xkb/rules/evdev" = { variants = [{ os = "linux" }] }
 "~/.config/xkb/symbols/localkeys" = { variants = [{ os = "linux" }] }
