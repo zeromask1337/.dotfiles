@@ -55,6 +55,12 @@ credential_command = 'gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
 "~/.config/timewarrior" = {}
 "~/.config/tmux" = {}
 
+"~/.config/zsh/aliases.zsh" = {}
+"~/.config/zsh/completions.zsh" = {}
+"~/.config/zsh/environment.zsh" = {}
+"~/.config/zsh/macos.zsh" = { variants = [{ os = "macos" }] }
+"~/.config/zsh/omarchy.zsh" = { variants = [{ os = "linux" }] }
+
 [bootstrap.packages]
 # macOS
 "brew:bat" = { version = "latest", os = ["macos"] }
