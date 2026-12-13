@@ -1,0 +1,18 @@
+#!/bin/bash
+set -euo pipefail
+[[ $(uname -s) == Darwin ]] || exit 0
+
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+command -v brew >/dev/null || { echo "Install Homebrew before bootstrapping macOS." >&2; exit 1; }
+if [[ ! -e "$HOME/.oh-my-zsh" ]]; then
+  git clone --depth 1 https://github.com/ohmyzsh/ohmyzsh.git "$HOME/.oh-my-zsh"
+fi
+
+# These third-party taps require Homebrew's formula evaluator.
+for tap in nikitabobko/tap anomalyco/tap steipete/tap gittower/tap antoniorodr/memo cirruslabs/cli; do
+  brew tap "$tap"
+done
+for formula in steipete/tap/{gifgrep,imsg,peekaboo,remindctl} gittower/tap/git-flow-next \
+  antoniorodr/memo/memo anomalyco/tap/opencode-v2 cirruslabs/cli/tart; do
+  brew list --versions "$formula" >/dev/null 2>&1 || brew install "$formula"
+done

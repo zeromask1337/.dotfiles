@@ -5,26 +5,18 @@ fetch_remote_versions_timeout = "2m"
 package_manager = "npm"
 
 [tools]
-node = { version = "latest", auto_update = true }
+node = "latest"
 pnpm = "latest"
-rust = { version = "stable", auto_update = "24h" }
-usage = { version = "latest", auto_update = true }
+rust = "stable"
+usage = "latest"
 "cargo:xavier-cli" = "latest"
 "npm:agent-browser" = "latest"
 doppler = "latest"
 infisical = "latest"
+lefthook = { version = "latest", os = ["linux"] }
 
 [settings.github]
 credential_command = 'gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
-
-[settings.self_update]
-auto = true
-
-[bootstrap.repos]
-"~/.oh-my-zsh" = { url = "https://github.com/ohmyzsh/ohmyzsh.git" }
-
-[bootstrap.brew.taps]
-"nikitabobko/tap" = "https://github.com/nikitabobko/homebrew-tap.git"
 
 [dotfiles]
 "~" = { source = "~/.dotfiles", mode = "symlink-each", manifest = "git", exclude = [
@@ -64,63 +56,65 @@ auto = true
 "~/.config/tmux" = {}
 
 [bootstrap.packages]
-"brew:bat" = "latest"
-"brew:bottom" = "latest"
-"brew:cloudflared" = "latest"
-"brew:cmake" = "latest"
+# macOS
+"brew:bat" = { version = "latest", os = ["macos"] }
+"brew:bottom" = { version = "latest", os = ["macos"] }
+"brew:cloudflared" = { version = "latest", os = ["macos"] }
+"brew:cmake" = { version = "latest", os = ["macos"] }
 "brew:displayplacer" = { version = "latest", os = ["macos"] }
-"brew:docker" = "latest"
-"brew:docker-compose" = "latest"
-"brew:fd" = "latest"
-"brew:ffmpeg" = "latest"
-"brew:fzf" = "latest"
-"brew:fzf-tab" = "latest"
-"brew:gdu" = "latest"
-"brew:gh" = "latest"
-"brew:git-delta" = "latest"
-"brew:git-secrets" = "latest"
-"brew:gnupg" = "latest"
-"brew:himalaya" = "latest"
-"brew:kanata" = "latest"
-"brew:lazygit" = "latest"
-"brew:lazysql" = "latest"
-"brew:lefthook" = "latest"
-"brew:librdkafka" = "latest"
-"brew:llama.cpp" = "latest"
-"brew:lua-language-server" = "latest"
-"brew:mkcert" = "latest"
+"brew:docker" = { version = "latest", os = ["macos"] }
+"brew:docker-compose" = { version = "latest", os = ["macos"] }
+"brew:fd" = { version = "latest", os = ["macos"] }
+"brew:ffmpeg" = { version = "latest", os = ["macos"] }
+"brew:fzf" = { version = "latest", os = ["macos"] }
+"brew:fzf-tab" = { version = "latest", os = ["macos"] }
+"brew:gdu" = { version = "latest", os = ["macos"] }
+"brew:gh" = { version = "latest", os = ["macos"] }
+"brew:git-delta" = { version = "latest", os = ["macos"] }
+"brew:git-secrets" = { version = "latest", os = ["macos"] }
+"brew:gnupg" = { version = "latest", os = ["macos"] }
+"brew:himalaya" = { version = "latest", os = ["macos"] }
+"brew:kanata" = { version = "latest", os = ["macos"] }
+"brew:lazygit" = { version = "latest", os = ["macos"] }
+"brew:lazysql" = { version = "latest", os = ["macos"] }
+"brew:lefthook" = { version = "latest", os = ["macos"] }
+"brew:librdkafka" = { version = "latest", os = ["macos"] }
+"brew:llama.cpp" = { version = "latest", os = ["macos"] }
+"brew:lua-language-server" = { version = "latest", os = ["macos"] }
+"brew:mkcert" = { version = "latest", os = ["macos"] }
 "brew:mole" = { version = "latest", os = ["macos"] }
-"brew:fastfetch" = "latest"
-"brew:neovim" = "latest"
-"brew:ollama" = "latest"
-"brew:pandoc" = "latest"
-"brew:parallel" = "latest"
-"brew:pass" = "latest"
-"brew:pass-import" = "latest"
-"brew:poppler" = "latest"
-"brew:python@3.12" = "latest"
-"brew:redis" = "latest"
-"brew:ripgrep" = "latest"
-"brew:sshpass" = "latest"
-"brew:starship" = "latest"
-"brew:tailscale" = "latest"
-"brew:summarize" = "latest"
-"brew:timewarrior" = "latest"
-"brew:tmux" = "latest"
-"brew:tree-sitter-cli" = "latest"
-"brew:typst" = "latest"
-"brew:yazi" = "latest"
-"brew:yq" = "latest"
-"brew:yt-dlp" = "latest"
-"brew:zsh-autosuggestions" = "latest"
-"brew:zsh-completions" = "latest"
-"brew:zsh-fast-syntax-highlighting" = "latest"
+"brew:fastfetch" = { version = "latest", os = ["macos"] }
+"brew:neovim" = { version = "latest", os = ["macos"] }
+"brew:ollama" = { version = "latest", os = ["macos"] }
+"brew:pandoc" = { version = "latest", os = ["macos"] }
+"brew:parallel" = { version = "latest", os = ["macos"] }
+"brew:pass" = { version = "latest", os = ["macos"] }
+"brew:pass-import" = { version = "latest", os = ["macos"] }
+"brew:poppler" = { version = "latest", os = ["macos"] }
+"brew:python@3.12" = { version = "latest", os = ["macos"] }
+"brew:redis" = { version = "latest", os = ["macos"] }
+"brew:ripgrep" = { version = "latest", os = ["macos"] }
+"brew:shellcheck" = { version = "latest", os = ["macos"] }
+"brew:sshpass" = { version = "latest", os = ["macos"] }
+"brew:starship" = { version = "latest", os = ["macos"] }
+"brew:tailscale" = { version = "latest", os = ["macos"] }
+"brew:summarize" = { version = "latest", os = ["macos"] }
+"brew:timewarrior" = { version = "latest", os = ["macos"] }
+"brew:tmux" = { version = "latest", os = ["macos"] }
+"brew:tree-sitter-cli" = { version = "latest", os = ["macos"] }
+"brew:typst" = { version = "latest", os = ["macos"] }
+"brew:yazi" = { version = "latest", os = ["macos"] }
+"brew:yq" = { version = "latest", os = ["macos"] }
+"brew:yt-dlp" = { version = "latest", os = ["macos"] }
+"brew:zsh-autosuggestions" = { version = "latest", os = ["macos"] }
+"brew:zsh-completions" = { version = "latest", os = ["macos"] }
+"brew:zsh-fast-syntax-highlighting" = { version = "latest", os = ["macos"] }
 
 # GUI apps; adopt existing manual installs when identical
 "brew-cask:nikitabobko/tap/aerospace" = { version = "latest", os = ["macos"], adopt = true }
 "brew-cask:ghostty" = { version = "latest", os = ["macos"], adopt = true }
-"brew-cask:abue-ammar/tinycast/tinycast" = { version = "latest", os = ["macos"], adopt = true }
-"brew-cask:hex" = { version = "latest", os = ["macos"], adopt = true }
+"brew-cask:tinycast" = { version = "latest", os = ["macos"], adopt = true }
+"brew-cask:anomalyco/tap/hex" = { version = "latest", os = ["macos"], adopt = true }
 "brew-cask:orbstack" = { version = "latest", os = ["macos"], adopt = true }
 "brew-cask:obsidian" = { version = "latest", os = ["macos"], adopt = true }
 "brew-cask:figma" = { version = "latest", os = ["macos"], adopt = true }
@@ -131,40 +125,69 @@ auto = true
 "brew-cask:ardia" = { version = "latest", os = ["macos"], adopt = true }
 "brew-cask:jukebox" = { version = "latest", os = ["macos"], adopt = true }
 
-# Tap formulae still need Homebrew: they publish no api/formula metadata and
-# several use Homebrew DSL that mise's evaluator does not implement (memo uses
-# virtualenv_install_with_resources). Keep this hook until upstream publishes
-# metadata or mise supports those formula features.
-[bootstrap.hooks.post-packages]
-run = """
-set -e
-# oh-my-zsh refuses completions from group-writable Homebrew dirs
-if [ -d /opt/homebrew/share ]; then
-  chmod g-w,o-w /opt/homebrew/share 2>/dev/null || true
-fi
-TAPS="anomalyco/tap steipete/tap gittower/tap antoniorodr/memo cirruslabs/cli nikitabobko/tap"
-ALL_OS_TAPS="steipete/tap/gifgrep gittower/tap/git-flow-next antoniorodr/memo/memo anomalyco/tap/opencode-v2"
-MACOS_ONLY_TAPS="steipete/tap/imsg steipete/tap/peekaboo steipete/tap/remindctl cirruslabs/cli/tart"
-for tap in $TAPS; do
-  brew tap "$tap" 2>/dev/null || true
-done
-brew trust $TAPS 2>/dev/null || true
-tap_install() {
-  if brew list "$1" &>/dev/null; then
-    echo "TAP present: $1"
-  elif brew install "$1"; then
-    echo "TAP installed: $1"
-  else
-    echo "TAP FAILED (continuing): $1"
-  fi
-}
-for formula in $ALL_OS_TAPS; do tap_install "$formula"; done
-if [ "$(uname)" = "Darwin" ]; then
-  for formula in $MACOS_ONLY_TAPS; do tap_install "$formula"; done
-else
-  echo "SKIP macOS-only tap formulae (on Linux)"
-fi
-"""
+# Arch and Omarchy. Use the native repositories, including existing providers.
+"pacman:base-devel" = { version = "latest", os = ["linux"] }
+"pacman:bat" = { version = "latest", os = ["linux"] }
+"pacman:bottom" = { version = "latest", os = ["linux"] }
+"pacman:cloudflared" = { version = "latest", os = ["linux"] }
+"pacman:cmake" = { version = "latest", os = ["linux"] }
+"pacman:diffutils" = { version = "latest", os = ["linux"] }
+"pacman:docker" = { version = "latest", os = ["linux"] }
+"pacman:docker-buildx" = { version = "latest", os = ["linux"] }
+"pacman:docker-compose" = { version = "latest", os = ["linux"] }
+"pacman:fastfetch" = { version = "latest", os = ["linux"] }
+"pacman:fd" = { version = "latest", os = ["linux"] }
+"pacman:ffmpeg" = { version = "latest", os = ["linux"] }
+"pacman:fzf" = { version = "latest", os = ["linux"] }
+"pacman:gdu" = { version = "latest", os = ["linux"] }
+"pacman:ghostty" = { version = "latest", os = ["linux"] }
+"pacman:git" = { version = "latest", os = ["linux"] }
+"pacman:git-delta" = { version = "latest", os = ["linux"] }
+"pacman:github-cli" = { version = "latest", os = ["linux"] }
+"pacman:gnupg" = { version = "latest", os = ["linux"] }
+"pacman:go-yq" = { version = "latest", os = ["linux"] }
+"pacman:himalaya" = { version = "latest", os = ["linux"] }
+"pacman:jq" = { version = "latest", os = ["linux"] }
+"pacman:keyd" = { version = "latest", os = ["linux"] }
+"pacman:lazygit" = { version = "latest", os = ["linux"] }
+"pacman:libnotify" = { version = "latest", os = ["linux"] }
+"pacman:librdkafka" = { version = "latest", os = ["linux"] }
+"pacman:libxkbcommon" = { version = "latest", os = ["linux"] }
+"pacman:llama-cpp" = { version = "latest", os = ["linux"] }
+"pacman:lua-language-server" = { version = "latest", os = ["linux"] }
+"pacman:mkcert" = { version = "latest", os = ["linux"] }
+"pacman:neovim" = { version = "latest", os = ["linux"] }
+"pacman:ollama" = { version = "latest", os = ["linux"] }
+"pacman:opencode" = { version = "latest", os = ["linux"] }
+"pacman:openssh" = { version = "latest", os = ["linux"] }
+"pacman:pandoc-cli" = { version = "latest", os = ["linux"] }
+"pacman:parallel" = { version = "latest", os = ["linux"] }
+"pacman:pass" = { version = "latest", os = ["linux"] }
+"pacman:poppler" = { version = "latest", os = ["linux"] }
+"pacman:python" = { version = "latest", os = ["linux"] }
+"pacman:ripgrep" = { version = "latest", os = ["linux"] }
+"pacman:shellcheck" = { version = "latest", os = ["linux"] }
+"pacman:sshpass" = { version = "latest", os = ["linux"] }
+"pacman:starship" = { version = "latest", os = ["linux"] }
+"pacman:tailscale" = { version = "latest", os = ["linux"] }
+"pacman:timew" = { version = "latest", os = ["linux"] }
+"pacman:tmux" = { version = "latest", os = ["linux"] }
+"pacman:tree-sitter-cli" = { version = "latest", os = ["linux"] }
+"pacman:typst" = { version = "latest", os = ["linux"] }
+"pacman:unzip" = { version = "latest", os = ["linux"] }
+"pacman:valkey" = { version = "latest", os = ["linux"] }
+"pacman:wl-clipboard" = { version = "latest", os = ["linux"] }
+"pacman:xdg-utils" = { version = "latest", os = ["linux"] }
+"pacman:yazi" = { version = "latest", os = ["linux"] }
+"pacman:yt-dlp" = { version = "latest", os = ["linux"] }
+"pacman:zoxide" = { version = "latest", os = ["linux"] }
+"pacman:zsh" = { version = "latest", os = ["linux"] }
+"pacman:zsh-autosuggestions" = { version = "latest", os = ["linux"] }
+"pacman:zsh-completions" = { version = "latest", os = ["linux"] }
+"pacman:zsh-syntax-highlighting" = { version = "latest", os = ["linux"] }
+
+[bootstrap.hooks.pre-packages]
+run = 'if [ "$(uname -s)" = Darwin ]; then "$HOME/.dotfiles/scripts/macos-packages"; fi'
 
 [tasks.bootstrap]
 dir = "~/.dotfiles"
@@ -178,6 +201,11 @@ run = [
 # One-shot, so platform-specific sections are used instead of a user service
 # (a user service is for programs that keep running and restart on failure).
 # The wrapper handles PATH, the ~/.dotfiles cwd (doppler scope) and retries.
+[tasks.aur]
+description = "Install optional Arch community packages interactively"
+dir = "~/.dotfiles"
+run = "scripts/aur"
+
 [bootstrap.macos.launchd.agents.opencode-service-restart]
 program = "~/.dotfiles/.config/scripts/opencode-service-restart"
 run_at_load = true
@@ -211,3 +239,11 @@ remain_after_exit = true
 exec_start = "~/.config/scripts/tailscale-boot"
 timeout_start_sec = "120"
 wanted_by = ["default.target"]
+
+[tasks.editor]
+description = "Restore Neovim plugins and install missing editor tools"
+dir = "~/.dotfiles"
+run = [
+  "nvim --headless '+Lazy! restore' +qa",
+  "nvim --headless \"+lua require('config.tools').install()\" +qa",
+]
