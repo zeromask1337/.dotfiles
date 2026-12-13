@@ -19,9 +19,11 @@ function M.install()
     return not registry.is_installed(name)
   end, packages)
   if #missing > 0 then
-    vim.cmd('MasonInstall ' .. table.concat(missing, ' '))
+    -- Mason reports real failures via :cquit. Avoid treating npm warnings
+    -- forwarded to Neovim's error stream as a failed command.
+    vim.cmd('MasonInstall --quiet ' .. table.concat(missing, ' '))
   end
-  require('nvim-treesitter').install(M.parsers):wait(300000)
+  assert(require('nvim-treesitter').install(M.parsers):wait(300000), 'Tree-sitter installation failed')
 end
 
 return M

@@ -20,6 +20,7 @@ require('lazy').setup({
   { 'folke/todo-comments.nvim', event = 'VimEnter', dependencies = { 'nvim-lua/plenary.nvim' }, opts = { signs = false } },
   { import = 'custom.plugins' },
 }, {
+  lockfile = vim.env.DOTFILES_NVIM_LOCKFILE,
   ui = {
     icons = vim.g.have_nerd_font and {} or {
       cmd = '⌘', config = '🛠', event = '📅', ft = '📂', init = '⚙', keys = '🗝',

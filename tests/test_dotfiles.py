@@ -208,6 +208,23 @@ fi""")
         self.env["OPENCODE_SECRETS"] = "invalid"
         self.assertIn("Invalid OPENCODE_SECRETS", self.cmd(launcher, "serve", fail=True))
 
+    def test_editor_shallow_restore(self):
+        plugin = self.home / ".local/share/nvim/lazy/example"
+        pin = self.cmd("git", "rev-parse", "HEAD", cwd=self.source).strip()
+        (self.source / "README.md").write_text("newer version")
+        self.commit("advance")
+        self.cmd("git", "clone", "--depth=1", self.source.as_uri(), plugin)
+        self.cmd("git", "cat-file", "-e", pin, cwd=plugin, fail=True)
+        lock = self.source / ".config/nvim/lazy-lock.json"
+        original = json.dumps({"example": {"branch": "master", "commit": pin}})
+        lock.write_text(original)
+        self.stub("nvim", 'test -f "$DOTFILES_NVIM_LOCKFILE"')
+        self.cmd("scripts/editor", cwd=self.source)
+        self.cmd("git", "cat-file", "-e", pin, cwd=plugin)
+        self.stub("nvim", 'echo "{}" > "$DOTFILES_NVIM_LOCKFILE"')
+        self.cmd("scripts/editor", cwd=self.source, fail=True)
+        self.assertEqual(lock.read_text(), original)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

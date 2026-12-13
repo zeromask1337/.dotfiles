@@ -83,7 +83,7 @@ On Arch, use the full system updater instead of `mise bootstrap --update` or `mi
 
 - Keep personal shell overrides in `~/.config/zsh/local.zsh` and Git identity overrides in `~/.gitconfig_user`.
 - The shell aliases, T3, Neovim and the login service share [one OpenCode launcher](.config/scripts/opencode-t3-setup). It uses the linked Infisical projects under `~/.infisical/projects/{agents,services}` or Doppler's `dotfiles/dev_personal` configuration. Set `OPENCODE_SECRETS` to `infisical`, `doppler` or `none` to choose explicitly.
-- In T3, set the OpenCode binary path to `~/.local/bin/opencode-t3-setup`. The existing `~/.config/scripts/opencode-t3-setup` path works too. For Neovim, run `:Lazy restore opencode.nvim` to pick up OpenCode v2 support on an older install.
+- In T3, set the OpenCode binary path to `~/.local/bin/opencode-t3-setup`. The existing `~/.config/scripts/opencode-t3-setup` path works too. For Neovim, run `mise run editor` to pick up OpenCode v2 support on an older install.
 - Install the optional `firecrawl-local` and `cua-driver` commands on hosts that use those MCP servers. Host-specific settings and secrets stay outside Git.
 - Ordinary `agent-browser` sessions use an isolated profile. `agent-browser-profile` opts into your signed-in profile per invocation and accepts standard agent-browser arguments. It replaces the old profile-copy helper.
 - Keep vendored OpenCode skills in [the skills directory](.config/opencode/skill). Refresh individual skills separately from package upgrades and review the diff before committing. Private skills belong in `~/.config/protected-skills`.

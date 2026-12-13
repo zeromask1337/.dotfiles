@@ -267,7 +267,4 @@ wanted_by = ["default.target"]
 [tasks.editor]
 description = "Restore Neovim plugins and install missing editor tools"
 dir = "~/.dotfiles"
-run = [
-  "nvim --headless '+Lazy! restore' +qa",
-  "nvim --headless \"+lua require('config.tools').install()\" +qa",
-]
+run = "scripts/editor"
