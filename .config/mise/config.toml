@@ -225,6 +225,16 @@ description = "Back up legacy links and move local state outside the checkout"
 dir = "~/.dotfiles"
 run = "python3 scripts/migrate.py"
 
+[tasks.test]
+description = "Exercise the dotfiles in a disposable home"
+dir = "~/.dotfiles"
+run = "python3 tests/test_dotfiles.py"
+
+[tasks.test-opencode]
+description = "Verify the live T3 launcher, server authentication and configured model"
+dir = "~/.dotfiles"
+run = "python3 tests/opencode.py"
+
 [tasks.aur]
 description = "Install optional Arch community packages interactively"
 dir = "~/.dotfiles"
