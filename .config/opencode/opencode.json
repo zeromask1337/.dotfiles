@@ -1,33 +1,24 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "autoupdate": true,
+  "autoupdate": false,
   "model": "opencode-go/deepseek-v4.1-flash",
   "skills": ["~/.config/protected-skills"],
   "mcp": {
-    "firecrawl": {
-      "type": "local",
-      "command": [
-        "/Users/flippy/.cargo/bin/firecrawl-local",
-        "mcp"
-      ],
-      "environment": {
-        "FIRECRAWL_API_KEY": "{env:FIRECRAWL_API_KEY}"
-      }
-    },
-    "cloudflare-api": {
-      "type": "remote",
-      "url": "https://mcp.cloudflare.com/mcp"
-    },
     "servers": {
+      "firecrawl": {
+        "type": "local",
+        "command": ["firecrawl-local", "mcp"],
+        "environment": {
+          "FIRECRAWL_API_KEY": "{env:FIRECRAWL_API_KEY}"
+        }
+      },
+      "cloudflare-api": {
+        "type": "remote",
+        "url": "https://mcp.cloudflare.com/mcp"
+      },
       "cua-driver": {
         "type": "local",
-        "command": [
-          "/home/flippy/.local/bin/cua-driver",
-          "mcp"
-        ],
-        "environment": {
-          "DISPLAY": ":0"
-        }
+        "command": ["cua-driver", "mcp"]
       }
     }
   }
