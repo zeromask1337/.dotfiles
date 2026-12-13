@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+case $(uname -s) in
+  Darwin)
+    brew update
+    brew upgrade
+    if [ -d "$HOME/.oh-my-zsh/.git" ]; then
+      git -C "$HOME/.oh-my-zsh" pull --ff-only
+    fi
+    ;;
+  Linux)
+    # Never refresh just the database or upgrade only selected packages on Arch.
+    if command -v omarchy >/dev/null; then
+      omarchy update
+    elif command -v pacman >/dev/null; then
+      sudo pacman -Syu
+    else
+      echo "Expected Omarchy or Arch Linux." >&2
+      exit 1
+    fi
+    ;;
+  *) exit 1 ;;
+esac
+mise upgrade
+.config/scripts/gen-zsh-completions --force

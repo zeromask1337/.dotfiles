@@ -1,0 +1,36 @@
+#!/bin/sh
+# Retire only the jobs installed by the old bootstrap, preserving unrelated jobs.
+set -eu
+umask 077
+state="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles"
+if command -v crontab >/dev/null; then
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+  if crontab -l >"$tmp/before" 2>/dev/null && grep -Fqx '# Crontab managed in ~/.dotfiles/.config/cron/crontab' "$tmp/before"; then
+    awk '
+      /^0 3 \* \* \* mkdir -p "\$HOME\/\.local\/state\/cron" && / &&
+      /\/cron\/(hermes-update|brew-upgrade|dotfiles-push)\.log" 2>&1$/ {next}
+      {print}
+    ' "$tmp/before" >"$tmp/after"
+    if ! cmp -s "$tmp/before" "$tmp/after"; then
+      mkdir -p "$state"
+      backup=$(mktemp "$state/crontab.XXXXXX")
+      cp "$tmp/before" "$backup"
+      echo "Saved previous crontab to $backup"
+      if ! grep -Ev '^(#|[[:space:]]*$|PATH=/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin$)' "$tmp/after" >/dev/null; then
+        : >"$tmp/after"
+      fi
+      crontab -l | cmp -s - "$tmp/before" || { echo "Crontab changed during migration." >&2; exit 1; }
+      crontab "$tmp/after"
+    fi
+  fi
+fi
+
+unit="$HOME/.config/systemd/user/dev.mise.dotfiles-push.service"
+if [ -f "$unit" ] && grep -Fqx "ExecStop=$HOME/.dotfiles/.config/scripts/dotfiles-push" "$unit"; then
+  mkdir -p "$state"
+  # Do not stop a oneshot that would run its old push command on stop.
+  systemctl --user disable dev.mise.dotfiles-push.service
+  mv "$unit" "$state/$(basename "$unit").bak"
+  systemctl --user daemon-reload
+fi
