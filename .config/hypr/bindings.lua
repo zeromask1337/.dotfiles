@@ -223,6 +223,6 @@ if o.dictation_installed and o.dictation_installed() then
 end
 
 -- Game mode: a fullscreen game turns every window bind off (Hyprland submap),
--- with SUPER + SHIFT + S (keycode 39, layout-proof) as the escape hatch.
+-- with Insert as the escape hatch.
 -- Loaded from here because hyprland.lua is stock and can be refreshed.
 require("hypr.game-mode")

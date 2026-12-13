@@ -1,0 +1,5 @@
+! include %S/evdev
+
+! option = symbols
+  omarchy:shift_caps_compose = +omarchy(shift_caps_compose)
+  localkeys:extra = +localkeys(extra)
