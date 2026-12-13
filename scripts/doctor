@@ -1,0 +1,57 @@
+#!/bin/bash
+set -eu
+failed=0
+problem() { echo "FAIL  $*" >&2; failed=1; }
+scripts/check-layout || failed=1
+if [[ ! "$HOME/.config/mise/config.toml" -ef .config/mise/config.toml ]]; then
+  problem "Global mise config is missing or points to a different checkout"
+fi
+if ! mise dotfiles status --missing >/dev/null; then
+  problem "Managed links differ. Run mise dotfiles status"
+fi
+# An empty [dotfiles] table also passes --missing.
+[[ "$HOME/.zshrc" -ef .zshrc && "$HOME/.config/scripts" -ef .config/scripts ]] || problem "Missing core dotfiles"
+tools=(git mise zsh tmux nvim gh fzf fd bat jq starship opencode lefthook)
+case $(uname -s) in
+  Darwin)
+    tools+=(brew pbcopy)
+    [[ -r "$HOME/.oh-my-zsh/oh-my-zsh.sh" ]] || problem "Oh My Zsh is missing"
+    ;;
+  Linux)
+    tools+=(pacman wl-copy notify-send)
+    [[ -r "$HOME/.config/hypr/game-mode.lua" ]] || problem "Missing Hyprland game mode"
+    if ! cmp -s .config/keyd/default.conf /etc/keyd/default.conf; then problem "Check the system keyd config"; fi
+    [[ "$PATH" != *"/home/linuxbrew/"* ]] || problem "Linuxbrew is still in PATH"
+    if command -v systemctl >/dev/null &&
+        [[ -S "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/bus" ]]; then
+      for unit in dev.mise.opencode-service-restart dev.mise.tailscale-boot; do
+        if systemctl --user is-failed --quiet "$unit.service"; then problem "$unit failed"; fi
+      done
+      if systemctl --user is-enabled --quiet dev.mise.dotfiles-push.service 2>/dev/null; then problem "Legacy shutdown job enabled"; fi
+    fi
+    ;;
+esac
+for tool in "${tools[@]}"; do
+  command -v "$tool" >/dev/null || problem "Missing $tool"
+done
+if command -v crontab >/dev/null && crontab -l 2>/dev/null | grep -Eq '^[^#].*/cron/(hermes-update|brew-upgrade|dotfiles-push)\.log'; then
+  problem "Legacy crontab still installed"
+fi
+# Casks may be installed manually and their metadata requires network access.
+# Check the CLI packages against local package databases on both platforms.
+if ! packages=$(MISE_OFFLINE=1 mise bootstrap packages status --json); then
+  problem "Could not read the native package database"
+elif command -v jq >/dev/null; then
+  manager=brew
+  if [[ $(uname -s) == Linux ]]; then manager=pacman; fi
+  if ! missing=$(jq -er --arg manager "$manager" '
+      .[$manager].packages | if length == 0 then error("missing manifest") else
+      map(select(.state != "installed") | .package) | join(" ") end' <<<"$packages"); then
+    problem "Unable to check $manager packages"
+  elif [[ -n "$missing" ]]; then
+    problem "Missing $manager packages: $missing"
+  fi
+fi
+git status --short --branch
+if [[ $failed == 0 ]]; then echo "Dotfiles checks passed."; fi
+exit "$failed"

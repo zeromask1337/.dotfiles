@@ -28,3 +28,16 @@ tests/docker/.tmp/
 
 *.local
 !/.local/
+
+# Local app state and machine-only overrides
+.config/firecrawl-local/
+.config/tailscale/ssh_known_hosts
+.config/opencode/.figma-token
+.config/opencode/node_modules/
+.config/opencode/bun.lock
+.config/opencode/package.json
+.config/opencode/.gitignore
+.config/zsh/local.zsh
+.config/mise/*.local.toml
+local/
+.DS_Store

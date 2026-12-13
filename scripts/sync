@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+scripts/check-layout
+if [ -n "$(git status --porcelain)" ]; then
+  echo "Commit or stash local changes before syncing." >&2
+  exit 1
+fi
+branch=$(git symbolic-ref --short HEAD)
+remote=$(git config --get "branch.$branch.remote") || {
+  echo "No upstream configured for $branch." >&2
+  exit 1
+}
+git fetch "$remote"
+git merge --ff-only '@{upstream}'
+mise dotfiles apply
+if [ "$(git rev-list --count '@{upstream}..HEAD')" -gt 0 ]; then
+  echo "Local commits are ahead of the upstream. Use git push to publish them."
+fi

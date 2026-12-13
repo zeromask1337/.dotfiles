@@ -2,9 +2,3 @@ commit-msg:
   scripts:
     inject-scope:
       runner: bash
-
-# Link newly tracked home dotfiles (mise symlink-each group "~") after commit.
-post-commit:
-  scripts:
-    link-dotfiles:
-      runner: bash

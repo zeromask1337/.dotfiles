@@ -19,28 +19,17 @@ lefthook = { version = "latest", os = ["linux"] }
 credential_command = 'gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
 
 [dotfiles]
-"~" = { source = "~/.dotfiles", mode = "symlink-each", manifest = "git", exclude = [
-  ".config/**",
-  "README.md",
-  "LICENSE*",
-  "COPYING",
-  "lefthook.yml",
-  ".lefthook",
-  ".gitignore",
-] }
+# The bootstrap --config-dir link owns ~/.config/mise. Never scan all of $HOME.
+"~/.editorconfig" = {}
+"~/.gitconfig" = {}
+"~/.zprofile" = {}
+"~/.zshrc" = {}
+"~/.local/bin/opencode-server" = {}
+"~/.local/bin/opencode-t3-setup" = { source = "~/.dotfiles/.config/scripts/opencode-t3-setup" }
 
-# Link these app dirs as whole directories so symlink-each never walks through
-# a link back into ~/.dotfiles.
-"~/.config/aerospace" = {}
 "~/.config/agent-browser" = {}
-"~/.config/configstore" = {}
-"~/.config/cron" = {}
 "~/.config/ghostty" = {}
-"~/.config/hypr/bindings.lua" = {}
-"~/.config/hypr/input.lua" = {}
-"~/.config/kanata" = {}
-"~/.config/lazygit" = {}
-"~/.config/linearmouse" = {}
+"~/.config/lazygit/config.yml" = {}
 "~/.config/nvim" = {}
 "~/.config/opencode/AGENTS.md" = {}
 "~/.config/opencode/agent" = {}
@@ -51,14 +40,24 @@ credential_command = 'gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
 "~/.config/opencode/usage-limits.jsonc" = {}
 "~/.config/scripts" = {}
 "~/.config/starship.toml" = {}
-"~/.config/tailscale" = {}
-"~/.config/timewarrior" = {}
+"~/.config/timewarrior/timewarrior.cfg" = {}
 "~/.config/tmux" = {}
-
 "~/.config/zsh/aliases.zsh" = {}
 "~/.config/zsh/completions.zsh" = {}
 "~/.config/zsh/environment.zsh" = {}
+
+"~/.config/aerospace" = { variants = [{ os = "macos" }] }
+"~/.config/kanata" = { variants = [{ os = "macos" }] }
+"~/.config/linearmouse/linearmouse.json" = { variants = [{ os = "macos" }] }
 "~/.config/zsh/macos.zsh" = { variants = [{ os = "macos" }] }
+
+# Preserve stock Omarchy files alongside these individual overrides.
+"~/.config/hypr/bindings.lua" = { variants = [{ os = "linux" }] }
+"~/.config/hypr/game-mode.lua" = { variants = [{ os = "linux" }] }
+"~/.config/hypr/input.lua" = { variants = [{ os = "linux" }] }
+"~/.config/tailscale/boot.conf" = { variants = [{ os = "linux" }] }
+"~/.config/xkb/rules/evdev" = { variants = [{ os = "linux" }] }
+"~/.config/xkb/symbols/localkeys" = { variants = [{ os = "linux" }] }
 "~/.config/zsh/omarchy.zsh" = { variants = [{ os = "linux" }] }
 
 [bootstrap.packages]
@@ -195,6 +194,9 @@ credential_command = 'gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
 [bootstrap.hooks.pre-packages]
 run = 'if [ "$(uname -s)" = Darwin ]; then "$HOME/.dotfiles/scripts/macos-packages"; fi'
 
+[bootstrap.hooks.pre-dotfiles]
+run = '"$HOME/.dotfiles/scripts/check-layout"'
+
 [tasks.bootstrap]
 dir = "~/.dotfiles"
 run = [
@@ -203,10 +205,25 @@ run = [
   ".config/scripts/gen-zsh-completions --force",
 ]
 
+[tasks.sync]
+description = "Fast-forward the dotfiles checkout and apply links"
+dir = "~/.dotfiles"
+run = "scripts/sync"
+
 [tasks.update]
 description = "Update native packages, mise tools and shell completions"
 dir = "~/.dotfiles"
 run = "scripts/update"
+
+[tasks.doctor]
+description = "Check dotfiles, dependencies and background jobs"
+dir = "~/.dotfiles"
+run = "scripts/doctor"
+
+[tasks.migrate]
+description = "Back up legacy links and move local state outside the checkout"
+dir = "~/.dotfiles"
+run = "python3 scripts/migrate.py"
 
 [tasks.aur]
 description = "Install optional Arch community packages interactively"

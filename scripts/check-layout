@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+# Applying a child link through an old directory link can replace its own source.
+for dir in .config .config/lazygit .config/linearmouse .config/timewarrior .config/tailscale .config/zsh .config/opencode .config/hypr .config/xkb .config/xkb/rules .config/xkb/symbols .local .local/bin; do
+  if [ -L "$HOME/$dir" ] && [ "$HOME/$dir" -ef "$HOME/.dotfiles/$dir" ]; then
+    echo "Refusing to apply links through ~/$dir. Run mise run migrate first." >&2
+    exit 1
+  fi
+done
