@@ -2,11 +2,14 @@
 # Idempotent Tailscale boot config, run by a mise-managed user unit.
 set -euo pipefail
 
-TSCTL=/usr/local/bin/tailscale
+# Prefer the Arch packages over any old binaries in /usr/local/bin.
+PATH="/usr/bin:/bin:$PATH"
+TSCTL=$(command -v tailscale) || { echo "tailscale not installed" >&2; exit 1; }
 CONF="$HOME/.config/tailscale/boot.conf"
 KEY="$HOME/.config/tailscale/authkey"
-JQ=/usr/bin/jq
+JQ=$(command -v jq) || { echo "jq not installed" >&2; exit 1; }
 
+# shellcheck disable=SC1090
 [[ -r "$CONF" ]] && source "$CONF"
 
 ssh_enabled=${TS_SSH:-1}
@@ -15,16 +18,20 @@ tags=${TS_TAGS:-}
 accept_routes=${TS_ACCEPT_ROUTES:-0}
 accept_dns=${TS_ACCEPT_DNS:-1}
 
-# Wait for tailscaled's local API socket (system service, no ordering possible
-# from a user unit).
+# The socket can respond with NoState or Starting before tailscaled has
+# loaded its existing login. Never reauthenticate a node in transition.
 state=
 for _ in $(seq 1 30); do
-    if state=$("$TSCTL" status --json 2>/dev/null | "$JQ" -r '.BackendState // empty' 2>/dev/null) && [[ -n "$state" ]]; then
-        break
-    fi
+    state=$("$TSCTL" status --json 2>/dev/null | "$JQ" -r '.BackendState // empty' 2>/dev/null) || state=
+    case "$state" in
+        Running|NeedsLogin) break ;;
+    esac
     sleep 2
 done
-[[ -n "$state" ]] || { echo "tailscale-boot: tailscaled not ready" >&2; exit 1; }
+if [[ "$state" != Running && "$state" != NeedsLogin ]]; then
+    echo "tailscale-boot: tailscaled not ready (${state:-unavailable})" >&2
+    exit 1
+fi
 
 prefs=(--ssh="$ssh_enabled" --accept-routes="$accept_routes" --accept-dns="$accept_dns")
 [[ -n "$hostname" ]] && prefs+=(--hostname="$hostname")

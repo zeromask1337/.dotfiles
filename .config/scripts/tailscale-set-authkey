@@ -14,5 +14,5 @@ printf '%s\n' "$key" > "$keyfile"
 chmod 600 "$keyfile"
 unset key
 
-systemctl --user restart tailscale-boot.service 2>/dev/null || true
+systemctl --user restart dev.mise.tailscale-boot.service
 echo "Stored in $keyfile (0600)."
