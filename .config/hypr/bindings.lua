@@ -157,6 +157,44 @@ if o.dictation_installed and o.dictation_installed() then
   o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
 end
 
+-- Hyprland rejects unmodified text keys for xx-hotkey global shortcuts, so
+-- PTT/mute is handled here instead: mute the default source while T is held,
+-- only when a Steam game has focus (Proton steam_app_<id> or native Steam).
+local steam_mute_held = false
+
+local function steam_game_focused()
+  local window = hl.get_active_window()
+  if not window then
+    return false
+  end
+  return o.has_tag(window, "steam-game") or (window.class or ""):match("^steam_app_%d+$") ~= nil
+end
+
+local function steam_push_to_mute()
+  if steam_mute_held or not steam_game_focused() then
+    return
+  end
+  steam_mute_held = true
+  hl.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 1")
+end
+
+local function steam_push_to_mute_release()
+  if not steam_mute_held then
+    return
+  end
+  steam_mute_held = false
+  hl.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0")
+end
+
+o.bind_hold(
+  "code:28",
+  "Push-to-mute in Steam games (mute)",
+  steam_push_to_mute,
+  "Push-to-mute in Steam games (unmute)",
+  steam_push_to_mute_release,
+  { non_consuming = true }
+)
+
 -- Replace the stock workspace/window cycling bindings with Mac navigation.
 hl.unbind("SUPER + TAB")
 hl.unbind("SUPER + SHIFT + TAB")
