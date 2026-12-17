@@ -204,3 +204,15 @@ hl.unbind("SUPER + CTRL + F")
 local navigation = require("hypr.spaces")
 navigation("ALT")
 require("hypr.game-mode")
+
+-- flea --default: begin. Written by `flea --default`; `flea --default off` removes the block whole.
+do
+  local rebind = o.rebind or function(keys, ...) hl.unbind(keys) o.bind(keys, ...) end
+  rebind("SUPER + SHIFT + F", "File manager", { launch = 'flea --gui' })
+  rebind("SUPER + ALT + SHIFT + F", "File manager (cwd)", { launch = 'flea --gui "$(omarchy-cmd-terminal-cwd)"' })
+end
+-- flea --default: end.
+
+-- flea --picker: begin. Written by `flea --picker`; `flea --picker off` removes the block whole.
+o.window("com.thisisgm.flea.picker", { tag = "+floating-window" })
+-- flea --picker: end.

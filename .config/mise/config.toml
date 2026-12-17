@@ -27,6 +27,7 @@ credential_command = 'gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
 "~/.local/bin/opencode-t3-setup" = { source = "~/.dotfiles/.config/scripts/opencode-t3-setup" }
 
 "~/.config/agent-browser" = {}
+"~/.config/flea/keys.toml" = {}
 "~/.config/ghostty" = {}
 "~/.config/lazygit/config.yml" = {}
 "~/.config/nvim" = {}

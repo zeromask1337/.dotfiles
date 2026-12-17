@@ -1,0 +1,4 @@
+[[ctrl]]
+key = "T"
+action = "none"
+replaces = "openTerminal"
