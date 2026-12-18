@@ -1,6 +1,6 @@
 -- NuPhy in Mac mode already reports Command as Super and Option as Alt.
 -- Leave Ctrl and Caps Lock (tap switches layout, hold is Hyper) alone.
--- Keep mouse move/resize and the Quake console, free the other tiling keys.
+-- Keep mouse move/resize and the Quake console; window focus/move/resize live on Hyper.
 for _, key in ipairs({
   "J", "ALT + F", "ALT + G", "ALT + S", "ALT + L", "Home", "ALT + Home",
   "CTRL + TAB", "ALT + TAB", "ALT + SHIFT + TAB", "CTRL + LEFT", "CTRL + RIGHT",
@@ -30,6 +30,52 @@ for _, key in ipairs({ "F", "comma", "Delete", "C", "R", "T", "B", "W", "D", "E"
     hl.unbind(modifiers .. " + " .. key)
   end
 end
+
+-- AeroSpace window layer on Hyper (hold Caps): focus, swap, tiling, and smart resize.
+local hyper_focus = {
+  { key = "H", direction = "l", label = "left" },
+  { key = "J", direction = "d", label = "down" },
+  { key = "K", direction = "u", label = "up" },
+  { key = "L", direction = "r", label = "right" },
+}
+for _, binding in ipairs(hyper_focus) do
+  o.bind("SUPER + CTRL + ALT + " .. binding.key, "Focus window " .. binding.label, hl.dsp.focus({ direction = binding.direction }))
+  o.bind("SUPER + SHIFT + CTRL + ALT + " .. binding.key, "Swap window " .. binding.label, hl.dsp.window.swap({ direction = binding.direction }))
+end
+o.bind("SUPER + CTRL + ALT + T", "Next Space mode", "omarchy-hyprland-workspace-layout-toggle")
+
+local function hyper_resize(axis, delta)
+  local args = { x = 0, y = 0, relative = true }
+  args[axis] = delta
+  hl.dispatch(hl.dsp.window.resize(args))
+end
+
+local function hyper_dimension(axis)
+  local window = hl.get_active_window()
+  return window and window.size and window.size[axis]
+end
+
+-- AeroSpace's "resize smart": shrink/grow along the tiling axis, regardless
+-- of which side of the split the focused window is on.
+local function smart_resize(delta)
+  for _, axis in ipairs({ "x", "y" }) do
+    local before = hyper_dimension(axis)
+    if before then
+      hyper_resize(axis, delta)
+      local after = hyper_dimension(axis)
+      local changed = after and after - before or 0
+      if changed ~= 0 then
+        if (changed > 0) ~= (delta > 0) then
+          hyper_resize(axis, -2 * delta)
+        end
+        return
+      end
+    end
+  end
+end
+
+o.bind("SUPER + SHIFT + CTRL + ALT + code:20", "Shrink window (smart)", function() smart_resize(-50) end)
+o.bind("SUPER + SHIFT + CTRL + ALT + code:21", "Grow window (smart)", function() smart_resize(50) end)
 
 -- Keep the capture shortcuts, including the clipboard-only region on Cmd+Shift+E.
 o.bind("SUPER + SHIFT + 3", "Screenshot (full screen)", "omarchy capture screenshot fullscreen")

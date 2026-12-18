@@ -74,6 +74,10 @@ Leave the NuPhy in Mac mode. Command sends Super and Option sends Alt. The [shor
 | Cmd+T / Cmd+W / Cmd+Shift+T | Open, close or reopen a tab in apps that support it. Ghostty uses Ctrl+Shift+T and Ctrl+Shift+W for new and close. |
 | Cmd+← or → / Option+← or → | Move by line or word. Add Shift to select. Cmd+↑ or ↓ goes to the document edges. |
 | Cmd+M / Ctrl+Cmd+F / Cmd+Q | Minimize to the dock, toggle fullscreen or ask the focused window to close. |
+| Hyper+H/J/K/L | Focus the window left/down/up/right. |
+| Hyper+Shift+H/J/K/L | Swap the focused window left/down/up/right. |
+| Hyper+T | Switch the current Space to its next mode (tiling → floating → scrolling). |
+| Hyper+Shift+minus/equal | Shrink or grow the focused window along its layout axis by 50px. |
 | Cmd+Space / Cmd+K | Open Omacast or search all active bindings. |
 
 The [game bindings](.config/hypr/game-mode.lua) follow the focused game, including windowed and borderless games. **Alt+1…0 goes to the game. Cmd+1…0 switches Spaces during play.** Option+Tab still returns to the previous Space. Switching away restores desktop shortcuts. Insert toggles game mode for the current window if detection misses it or you want the desktop shortcuts back. Steam games with a `steam_app_*` window class and Gamescope open on Space 3.
