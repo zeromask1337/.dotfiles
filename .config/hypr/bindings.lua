@@ -1,5 +1,5 @@
 -- NuPhy in Mac mode already reports Command as Super and Option as Alt.
--- Leave Ctrl and the keyd/XKB Caps Lock layout switch alone.
+-- Leave Ctrl and Caps Lock (tap switches layout, hold is Hyper) alone.
 -- Keep mouse move/resize and the Quake console, free the other tiling keys.
 for _, key in ipairs({
   "J", "ALT + F", "ALT + G", "ALT + S", "ALT + L", "Home", "ALT + Home",
@@ -23,6 +23,12 @@ end
 for _, modifiers in ipairs({ "SUPER + SHIFT", "SUPER + ALT", "SUPER + SHIFT + ALT", "SUPER + CTRL", "SUPER + CTRL + SHIFT" }) do
   hl.unbind(modifiers .. " + code:20")
   hl.unbind(modifiers .. " + code:21")
+end
+-- Free the Hyper plane (Ctrl+Alt+Super, with or without Shift) for personal bindings.
+for _, key in ipairs({ "F", "comma", "Delete", "C", "R", "T", "B", "W", "D", "E", "Z" }) do
+  for _, modifiers in ipairs({ "SUPER + CTRL + ALT", "SUPER + SHIFT + CTRL + ALT" }) do
+    hl.unbind(modifiers .. " + " .. key)
+  end
 end
 
 -- Keep the capture shortcuts, including the clipboard-only region on Cmd+Shift+E.

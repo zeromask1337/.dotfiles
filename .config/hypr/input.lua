@@ -1,14 +1,12 @@
 -- Keep only your personal input overrides here. Uncommented settings below
 -- replace Omarchy's defaults.
 
--- Caps Lock is handled by keyd (/etc/keyd/default.conf): tap sends F13, hold
--- ~0.5s toggles Caps Lock. CAPS must stay Caps_Lock in XKB so the hold event
--- actually locks; ~/.config/xkb maps F13 to ISO_Next_Group, so the tap switches
--- the layout in the keymap itself and keeps working inside Hyprland submaps.
--- Left Alt + Right Alt stays as a backup layout switch.
+-- Caps Lock is handled by keyd (/etc/keyd/default.conf): tap sends F13, which
+-- ~/.config/xkb maps to ISO_Next_Group (layout switch); hold activates Hyper
+-- (Ctrl + Alt + Super).
 hl.config({
   input = {
-    kb_options = "grp:alts_toggle,localkeys:extra",
+    kb_options = "localkeys:extra",
     natural_scroll = true,
     touchpad = {
       natural_scroll = true,

@@ -1,6 +1,6 @@
 // User XKB additions (libxkbcommon reads ~/.config/xkb before /etc/xkb).
 // Caps Lock is remapped by keyd (/etc/keyd/default.conf): tap sends F13,
-// hold toggles Caps Lock. F13 becomes the layout switch here, in the keymap,
+// hold activates Hyper. F13 becomes the layout switch here, in the keymap,
 // so it keeps working while a Hyprland submap (game mode) disables binds.
 partial modifier_keys
 xkb_symbols "extra" {

@@ -49,7 +49,7 @@ mise bootstrap --from https://github.com/zeromask1337/.dotfiles.git \
 
 Mise needs an empty or absent `~/.config/mise` for the first link. Preserve existing config files before replacing them. After bootstrap, [connect OpenCode to Infisical](#connect-opencode-to-infisical). On a stock Omarchy install, compare the existing Hyprland input and binding overrides with the repository versions. Keep the rest of the distribution's Hyprland directory in place.
 
-On Omarchy, [keyd](.config/keyd/default.conf) turns a Caps Lock tap into F13 and a 500 ms hold into Caps Lock. XKB maps F13 to the next layout. The user files are linked automatically. To set up the system file on a fresh machine, review it first. Merge with any existing keyd rules.
+On Omarchy, [keyd](.config/keyd/default.conf) turns a Caps Lock tap into F13, which XKB maps to the next keyboard layout, and turns a hold into Hyper (Ctrl + Alt + Super). The user files are linked automatically. To set up the system file on a fresh machine, review it first. Merge with any existing keyd rules.
 
 ```sh
 cd ~/.dotfiles
@@ -63,7 +63,7 @@ The Tailscale login unit assumes a working system daemon and a user authorized t
 
 ## Mac shortcuts and gaming on Omarchy
 
-Leave the NuPhy in Mac mode. Command sends Super and Option sends Alt. The [shortcut mappings](.config/hypr/bindings.lua) use the US key positions with both English and Russian active. Tap Caps Lock to switch languages. Physical Ctrl+C still interrupts a terminal command.
+Leave the NuPhy in Mac mode. Command sends Super and Option sends Alt. The [shortcut mappings](.config/hypr/bindings.lua) use the US key positions with both English and Russian active. Tap Caps Lock to switch languages; hold it for Hyper (Ctrl + Alt + Super). Physical Ctrl+C still interrupts a terminal command.
 
 | Shortcut | Action |
 |---|---|
