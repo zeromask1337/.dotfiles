@@ -16,3 +16,17 @@ for formula in steipete/tap/{gifgrep,imsg,peekaboo,remindctl} gittower/tap/git-f
   antoniorodr/memo/memo anomalyco/tap/opencode-v2 cirruslabs/cli/tart; do
   brew list --versions "$formula" >/dev/null 2>&1 || brew install "$formula"
 done
+
+# TailRemote ships a signed Apple Silicon app outside Homebrew.
+if [[ $(uname -m) == arm64 && ! -e /Applications/TailRemote.app ]]; then
+  (
+    tmp=$(mktemp -d)
+    trap 'rm -rf "$tmp"' EXIT
+    cd "$tmp"
+    curl -fsSL https://github.com/LewisOrton/tailremote/releases/download/v2.3.2/TailRemote-arm64.zip -o app.zip
+    echo '9b7f6b00a627bf3b307a68994636f336cd32cee05f5c5c62e70e2a1b801b8e5b  app.zip' | shasum -a 256 -c -
+    ditto -x -k app.zip .
+    codesign --verify --deep --strict -R='anchor apple generic and identifier "com.reddawn.tailremote" and certificate leaf[subject.OU] = "SM85ZMALZ9"' TailRemote.app
+    mv -n TailRemote.app /Applications/
+  )
+fi

@@ -5,7 +5,7 @@ One checkout at `~/.dotfiles`. [The mise manifest](.config/mise/config.toml) sel
 | | macOS | Omarchy x86-64 |
 |---|---|---|
 | Packages | Homebrew, casks, and selected taps | pacman using configured Arch and Omarchy repositories |
-| Desktop | AeroSpace, LinearMouse, Kanata | Hyprland overrides, XKB, keyd |
+| Desktop | AeroSpace, LinearMouse | Hyprland overrides, XKB, keyd |
 | Shell | Oh My Zsh | omarchy-zsh with a plain Zsh fallback |
 | Clipboard | pbcopy | wl-copy |
 | Login jobs | launchd | systemd user units |
