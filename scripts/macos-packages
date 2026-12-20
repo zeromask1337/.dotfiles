@@ -14,7 +14,7 @@ for tap in anomalyco/tap steipete/tap gittower/tap antoniorodr/memo cirruslabs/c
 done
 for formula in steipete/tap/{gifgrep,imsg,peekaboo,remindctl} gittower/tap/git-flow-next \
   antoniorodr/memo/memo anomalyco/tap/opencode-v2 cirruslabs/cli/tart; do
-  brew list --versions "$formula" >/dev/null 2>&1 || brew install "$formula"
+  brew list --versions "${formula##*/}" >/dev/null 2>&1 || brew install "$formula"
 done
 
 # TailRemote ships a signed Apple Silicon app outside Homebrew.
