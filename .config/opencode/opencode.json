@@ -19,6 +19,14 @@
       "cua-driver": {
         "type": "local",
         "command": ["cua-driver", "mcp"]
+      },
+      "darkline": {
+        "type": "local",
+        "command": [
+          "/Users/flippy/.local/bin/darkline",
+          "mcp",
+          "--allow-any-path"
+        ]
       }
     }
   }
