@@ -9,7 +9,7 @@ if [[ ! -e "$HOME/.oh-my-zsh" ]]; then
 fi
 
 # These third-party taps require Homebrew's formula evaluator.
-for tap in nikitabobko/tap anomalyco/tap steipete/tap gittower/tap antoniorodr/memo cirruslabs/cli; do
+for tap in anomalyco/tap steipete/tap gittower/tap antoniorodr/memo cirruslabs/cli; do
   brew tap "$tap"
 done
 for formula in steipete/tap/{gifgrep,imsg,peekaboo,remindctl} gittower/tap/git-flow-next \

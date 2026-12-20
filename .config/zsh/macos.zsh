@@ -20,5 +20,4 @@ HISTFILE=$HOME/.zhistory
 SAVEHIST=10000
 HISTSIZE=12000
 setopt share_history hist_expire_dups_first hist_ignore_dups hist_verify
-alias aerorc="nvim ~/.config/aerospace/aerospace.toml"
 alias fixmypackage='sudo xattr -r -c'

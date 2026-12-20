@@ -45,7 +45,6 @@ credential_command = 'gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
 "~/.config/zsh/completions.zsh" = {}
 "~/.config/zsh/environment.zsh" = {}
 
-"~/.config/aerospace" = { variants = [{ os = "macos" }] }
 "~/.config/linearmouse/linearmouse.json" = { variants = [{ os = "macos" }] }
 "~/.config/zsh/macos.zsh" = { variants = [{ os = "macos" }] }
 
@@ -112,10 +111,10 @@ credential_command = 'gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
 
 # GUI apps; adopt existing manual installs when identical
 # TailRemote is installed by scripts/macos-packages from its signed macOS release.
-"brew-cask:nikitabobko/tap/aerospace" = { version = "latest", os = ["macos"], adopt = true }
 "brew-cask:ghostty" = { version = "latest", os = ["macos"], adopt = true }
 "brew-cask:tinycast" = { version = "latest", os = ["macos"], adopt = true }
 "brew-cask:anomalyco/tap/hex" = { version = "latest", os = ["macos"], adopt = true }
+"brew-cask:anomalyco/tap/spaceman" = { version = "latest", os = ["macos"], adopt = true }
 "brew-cask:orbstack" = { version = "latest", os = ["macos"], adopt = true }
 "brew-cask:obsidian" = { version = "latest", os = ["macos"], adopt = true }
 "brew-cask:figma" = { version = "latest", os = ["macos"], adopt = true }

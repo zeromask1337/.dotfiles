@@ -75,7 +75,7 @@ class Dotfiles(unittest.TestCase):
         for name in ("hypr/game-mode.lua", "hypr/input.lua", "hypr/bindings.lua", "xkb/rules/evdev",
                      "xkb/symbols/localkeys", "zsh/omarchy.zsh", "tailscale/boot.conf"):
             self.assertEqual((self.cfg / name).is_symlink(), LINUX, name)
-        for name in ("aerospace", "linearmouse/linearmouse.json", "zsh/macos.zsh"):
+        for name in ("linearmouse/linearmouse.json", "zsh/macos.zsh"):
             self.assertEqual((self.cfg / name).is_symlink(), not LINUX, name)
         self.assertTrue((self.home / ".local/bin/opencode-t3-setup").is_file())
         self.assertFalse((self.cfg / "lazygit").is_symlink())
@@ -137,7 +137,7 @@ class Dotfiles(unittest.TestCase):
         custom.symlink_to(self.home / "other/opencode-custom")
         current = local_bin / "opencode-current"
         current.symlink_to(self.repo / ".config/scripts/opencode-t3-setup")
-        for name in ("mise", "lazygit", "timewarrior", "tailscale", "aerospace", "linearmouse"):
+        for name in ("mise", "lazygit", "timewarrior", "tailscale", "kanata", "linearmouse"):
             (self.cfg / name).symlink_to(self.repo / ".config" / name)
         (self.cfg / "tailscale/authkey").write_text("private fixture")
         if LINUX:

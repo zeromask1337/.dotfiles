@@ -101,7 +101,7 @@ for path in (home / ".local/bin").glob("opencode-*"):
     if path.is_symlink() and not path.exists() and path.resolve().parent == repo / ".config/scripts":
         save(path.relative_to(home))
 
-for name in (".Brewfile", ".tmux.conf.local", ".config/cron", ".config/aerospace", ".config/kanata"):
+for name in (".Brewfile", ".tmux.conf.local", ".config/cron", ".config/kanata"):
     rel = Path(name)
     path = home / rel
     if rel not in links and path.is_symlink() and repo.resolve() in path.resolve().parents:

@@ -31,7 +31,7 @@ for _, key in ipairs({ "F", "comma", "Delete", "C", "R", "T", "B", "W", "D", "E"
   end
 end
 
--- AeroSpace window layer on Hyper (hold Caps): focus, swap, tiling, and smart resize.
+-- macOS window layer on Hyper (hold Caps): focus, swap, tiling, and smart resize.
 local hyper_focus = {
   { key = "H", direction = "l", label = "left" },
   { key = "J", direction = "d", label = "down" },
@@ -55,7 +55,7 @@ local function hyper_dimension(axis)
   return window and window.size and window.size[axis]
 end
 
--- AeroSpace's "resize smart": shrink/grow along the tiling axis, regardless
+-- Smart resize: shrink/grow along the tiling axis, regardless
 -- of which side of the split the focused window is on.
 local function smart_resize(delta)
   for _, axis in ipairs({ "x", "y" }) do
