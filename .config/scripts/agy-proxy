@@ -1,0 +1,55 @@
+#!/bin/sh
+set -eu
+
+CONFIG_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/agy-proxy.env"
+if [ -r "$CONFIG_FILE" ]; then
+  # shellcheck disable=SC1090
+  . "$CONFIG_FILE"
+fi
+
+AGY_PROXY_HTTP="${AGY_PROXY_HTTP:-http://127.0.0.1:18444}"
+AGY_PROXY_SOCKS="${AGY_PROXY_SOCKS:-socks5://127.0.0.1:18443}"
+
+export HTTPS_PROXY="$AGY_PROXY_HTTP"
+export HTTP_PROXY="$AGY_PROXY_HTTP"
+export ALL_PROXY="$AGY_PROXY_SOCKS"
+export NO_PROXY="${NO_PROXY:-localhost,127.0.0.1,::1}"
+
+find_agy() {
+  if [ -n "${AGY_BIN:-}" ] && [ -x "$AGY_BIN" ]; then
+    printf '%s\n' "$AGY_BIN"
+    return 0
+  fi
+
+  for cand in \
+    "$HOME/.local/bin/agy" \
+    "/usr/local/bin/agy" \
+    "/opt/homebrew/bin/agy" \
+    "/usr/bin/agy"; do
+    if [ -x "$cand" ] && [ ! "$cand" -ef "$0" ]; then
+      printf '%s\n' "$cand"
+      return 0
+    fi
+  done
+
+  OLD_IFS="$IFS"
+  IFS=:
+  for dir in ${PATH:-}; do
+    [ -n "$dir" ] || continue
+    cand="$dir/agy"
+    if [ -x "$cand" ] && [ ! "$cand" -ef "$0" ]; then
+      IFS="$OLD_IFS"
+      printf '%s\n' "$cand"
+      return 0
+    fi
+  done
+  IFS="$OLD_IFS"
+  return 1
+}
+
+AGY_REAL="$(find_agy)" || {
+  echo "agy-proxy: could not find real agy binary (set AGY_BIN or install agy in ~/.local/bin/agy)" >&2
+  exit 127
+}
+
+exec "$AGY_REAL" "$@"

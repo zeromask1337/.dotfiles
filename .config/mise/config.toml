@@ -25,6 +25,7 @@ credential_command = 'gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
 "~/.zshrc" = {}
 "~/.local/bin/opencode-server" = {}
 "~/.local/bin/opencode-t3-setup" = { source = "~/.dotfiles/.config/scripts/opencode-t3-setup" }
+"~/.local/share/agy-proxy/agy" = { source = "~/.dotfiles/.config/scripts/agy-proxy" }
 
 "~/.config/agent-browser" = {}
 "~/.config/flea/keys.toml" = {}
