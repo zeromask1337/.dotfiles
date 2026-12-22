@@ -5,6 +5,9 @@
   "agents": {
     "general": {
       "model": "opencode-go/deepseek-v4.1-flash-fast#high"
+    },
+    "explore": {
+      "model": "opencode-go/deepseek-v4.1-flash-fast#high"
     }
   },
   "skills": ["~/.config/protected-skills"],
