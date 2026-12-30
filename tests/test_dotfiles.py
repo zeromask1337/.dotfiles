@@ -77,6 +77,10 @@ class Dotfiles(unittest.TestCase):
             self.assertEqual((self.cfg / name).is_symlink(), LINUX, name)
         for name in ("linearmouse/linearmouse.json", "zsh/macos.zsh"):
             self.assertEqual((self.cfg / name).is_symlink(), not LINUX, name)
+        spaceman = self.home / "Library/Application Support/Spaceman/config.toml"
+        self.assertEqual(spaceman.is_symlink(), not LINUX)
+        if not LINUX:
+            self.assertTrue(spaceman.samefile(self.repo / ".config/spaceman/config.toml"))
         self.assertTrue((self.home / ".local/bin/opencode-t3-setup").is_file())
         self.assertFalse((self.cfg / "lazygit").is_symlink())
         preview = self.cmd("mise", "dotfiles", "apply", "--dry-run")

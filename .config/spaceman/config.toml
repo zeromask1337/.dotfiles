@@ -1,0 +1,43 @@
+# Spaceman configuration.
+version = 1
+
+[settings.gaps]
+inner = 20
+top = 20
+bottom = 20
+left = 20
+right = 20
+
+[[rules]]
+bundle_id = "com.ardia.browser"
+action = "route"
+workspace = 1
+
+[[rules]]
+bundle_id = "com.t3tools.t3code"
+action = "route"
+workspace = 2
+
+[[rules]]
+bundle_id = "ru.keepcoder.Telegram"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.finder"
+action = "float"
+
+[[rules]]
+bundle_id = "com.spotify.client"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.Passwords"
+action = "tile"
+
+[[rules]]
+bundle_id = "com.apple.Preview"
+action = "float"
+
+[[rules]]
+bundle_id = "org.redshieldvpn.redshieldvpn"
+action = "float"

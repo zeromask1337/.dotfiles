@@ -48,6 +48,7 @@ credential_command = 'gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
 
 "~/.config/linearmouse/linearmouse.json" = { variants = [{ os = "macos" }] }
 "~/.config/zsh/macos.zsh" = { variants = [{ os = "macos" }] }
+"~/Library/Application Support/Spaceman/config.toml" = { source = "~/.dotfiles/.config/spaceman/config.toml", variants = [{ os = "macos" }] }
 
 # Preserve stock Omarchy files alongside these individual overrides.
 "~/.config/hypr/bindings.lua" = { variants = [{ os = "linux" }] }
