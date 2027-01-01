@@ -27,7 +27,11 @@ fi
 
 [[ -z $selected ]] && exit 0
 
-selected_name=$(basename "$selected" | tr . _)
+selected_name=$(basename "$selected" | tr '.:' '_')
+
+if [[ -z $TMUX ]]; then
+  exec tmux new-session -A -s "$selected_name" -c "$selected"
+fi
 
 if ! tmux has-session -t "$selected_name" 2>/dev/null; then
   tmux new-session -ds "$selected_name" -c "$selected"

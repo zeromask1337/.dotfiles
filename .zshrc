@@ -12,3 +12,7 @@ source "$XDG_CONFIG_HOME/zsh/aliases.zsh"
 if [[ -r "$XDG_CONFIG_HOME/zsh/local.zsh" ]]; then
   source "$XDG_CONFIG_HOME/zsh/local.zsh"
 fi
+
+if [[ -t 0 && -t 1 && $TERM != dumb && -z $TMUX && -z $ZSH_EXECUTION_STRING ]] && (( $+commands[tmux] )); then
+  exec "$XDG_CONFIG_HOME/scripts/tmux-sessionizer.sh" "$PWD"
+fi
